@@ -84,6 +84,9 @@
                   <li>
                     <a href="#breadcrumb">مسیر پیمایش</a>
                   </li>
+                    <li>
+                    <a href="#treemenu">منودرختی</a>
+                  </li>
 
                   <li>
                     <a href="#links">پیوندها</a>
@@ -1098,7 +1101,7 @@
             <!-- دستور -->
             <div>
               <pre>
-                (date lang="fa,en" type="shamsi،miladi،ghamary" mode="numeric,text" value="")(year)/(month)/(day)(/date)</pre
+(date lang="fa,en" type="shamsi،miladi،ghamary" mode="numeric,text" value="")(year)/(month)/(day)(/date)</pre
               >
             </div>
 
@@ -1784,6 +1787,511 @@
           </div>
         </section>
         <!-- end-breadcrumb -->
+
+        <section id="treemenu" data-search="منو،،منودرختی،منوی درختی،منو چندسطحی،آکاردئون،treemenu،" class="card space-y-5">
+          <div
+            class="flex page-header flex-wrap gap-3 items-center justify-between bg-slate-100 px-2 py-3 sm:px-5 sm:py-3"
+          >
+            <div class="flex items-center gap-2">
+              <span class="size-3 rounded-full bg-red-400"></span>
+              <span class="size-3 rounded-full bg-yellow-400"></span>
+              <span class="size-3 rounded-full bg-green-400"></span>
+              <span class="h-5 w-px bg-slate-300"></span>
+              <span class="badge badge_information"> دستور </span>
+            </div>
+
+            <h2
+              class="text-sm sm:text-lg font-semibold text-slate-900"
+              dir="auto"
+            >
+              (treemenu)(/treemenu)
+            </h2>
+          </div>
+
+          <div class="sm:px-3 space-y-5">
+            <div>
+              <pre dir="ltr">
+(treemenu name="" id="" depth="")(/treemenu)</pre
+              >
+            </div>
+
+            <p class="text-xs sm:text-sm leading-7 text-slate-500">
+              با این دستور می‌توانید منوی چندسطحی بسازید و تمام تگ‌ها و کلاس‌های HTML را خودتان تعیین کنید.
+              این دستور به CSS یا JavaScript خاصی وابسته نیست و برای رفتارهایی مانند آکاردئون می‌توانید استایل و اسکریپت دلخواه بنویسید.
+            </p>
+
+            <!-- پارامترها -->
+            <div class="space-y-5 pt-5 border-t">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700"
+                >
+                  <i class="harmony-icon-code harmony-icon"></i>
+                </div>
+
+                <div>
+                  <h2 class="text-xs sm:text-sm md:text-xl font-bold text-slate-900">
+                    پارامترهای دستور
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">
+                    از بین name و id فقط یکی را وارد کنید.
+                  </p>
+                </div>
+              </div>
+              <div class="help_box_table">
+                <div class="help_table_wrapper">
+                  <table class="help_table">
+                    <thead>
+                      <tr>
+                        <th>توضیح</th>
+                        <th>پارامتر</th>
+                        <th>توضیح</th>
+                        <th>پارامتر</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>نام دستوری گروه منو در پنل مدیریت</td>
+                        <td><code>name</code></td>
+                        <td>شناسه عددی گروه منو (به‌جای name)</td>
+                        <td><code>id</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>تعداد سطوح زیرمنو؛ پیش‌فرض 1 و حداکثر 32</td>
+                        <td><code>depth</code></td>
+                        <td>0: فقط آیتم‌های اصلی، 1: یک سطح زیرمنو، 2: دو سطح زیرمنو</td>
+                        <td><code>depth="0 | 1 | 2"</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- فیلدها -->
+            <div class="space-y-5 pt-5 border-t">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700"
+                >
+                  <i class="harmony-icon-code harmony-icon"></i>
+                </div>
+
+                <div>
+                  <h2 class="text-xs sm:text-sm md:text-xl font-bold text-slate-900">
+                    فیلد ها
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">
+                    این فیلد ها داخل قالب هر آیتم (template) قابل استفاده هستند.
+                  </p>
+                </div>
+              </div>
+              <div class="help_box_table">
+                <div class="help_table_wrapper">
+                  <table class="help_table">
+                    <thead>
+                      <tr>
+                        <th>توضیح</th>
+                        <th>فیلد</th>
+                        <th>توضیح</th>
+                        <th>فیلد</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>شناسه آیتم منو</td>
+                        <td><code>(id)</code></td>
+                        <td>عنوان آیتم منو</td>
+                        <td><code>(title)</code> یا <code>(name)</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>آدرس آیتم منو</td>
+                        <td><code>(link)</code></td>
+                        <td>کلاس ثبت‌شده برای آیتم در مدیریت</td>
+                        <td><code>(class)</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>آدرس آیکن ثبت‌شده</td>
+                        <td><code>(icon)</code></td>
+                        <td>آدرس تصویر ثبت‌شده</td>
+                        <td><code>(image)</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>توضیح ثبت‌شده</td>
+                        <td><code>(description)</code></td>
+                        <td>سطح آیتم؛ آیتم اصلی 0 و اولین زیرمنو 1</td>
+                        <td><code>(level)</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>شماره آیتم میان هم‌سطح‌ها؛ شروع از 1</td>
+                        <td><code>(index)</code></td>
+                        <td>در آیتم صفحه جاری مقدار active و در غیر این صورت خالی</td>
+                        <td><code>(active)</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm leading-7 text-slate-500">
+                بیرون از (template)، فیلدهای <code>(title)</code> یا <code>(name)</code> عنوان گروه منو و <code>(id)</code> شناسه گروه منو را نمایش می‌دهند.
+              </p>
+            </div>
+
+            <!-- بلوک‌ها -->
+            <div class="space-y-5 pt-5 border-t">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700"
+                >
+                  <i class="harmony-icon-code harmony-icon"></i>
+                </div>
+
+                <div>
+                  <h2 class="text-xs sm:text-sm md:text-xl font-bold text-slate-900">
+                    بلوک ها
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">
+                    ساختار منو و نمایش‌های شرطی با این بلوک‌ها تعیین می‌شود.
+                  </p>
+                </div>
+              </div>
+              <div class="help_box_table">
+                <div class="help_table_wrapper">
+                  <table class="help_table">
+                    <thead>
+                      <tr>
+                        <th>توضیح</th>
+                        <th>بلوک</th>
+                        <th>توضیح</th>
+                        <th>بلوک</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>قالبی که برای هر آیتم تکرار می‌شود</td>
+                        <td><code>(template)(/template)</code></td>
+                        <td>قالب عمومی زیرمنوها</td>
+                        <td><code>(children)(/children)</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>محل قرار گرفتن زیرمنو داخل قالب آیتم</td>
+                        <td><code>(children)</code></td>
+                        <td>قالب اختصاصی سطح N زیرمنو</td>
+                        <td><code>(childrenN)(/childrenN)</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>فقط وقتی زیرمنوی قابل نمایش (در محدوده depth) وجود دارد</td>
+                        <td><code>(haschildren)(/haschildren)</code></td>
+                        <td>فقط در آیتم مطابق با صفحه جاری</td>
+                        <td><code>(isactive)(/isactive)</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>وقتی گروه یا آیتمی پیدا نشود؛ بدون آن خروجی خالی است</td>
+                        <td><code>(empty)(/empty)</code></td>
+                        <td>ساختار قدیمی زیرمنو؛ همچنان پشتیبانی می‌شود، ولی برای قالب جدید از template استفاده کنید</td>
+                        <td><code>(items)</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- نمونه کد -->
+            <div class="space-y-5 pt-5 border-t">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700"
+                >
+                  <i class="harmony-icon-code harmony-icon"></i>
+                </div>
+
+                <div>
+                  <h2 class="text-xs sm:text-sm md:text-xl font-bold text-slate-900">
+                    نمونه کامل
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">
+                    منوی درختی با دو سطح زیرمنو
+                  </p>
+                </div>
+              </div>
+
+              <div class="overflow-hidden rounded-xl border border-slate-200">
+                <div
+                  class="flex items-center justify-between border-b border-slate-200 bg-slate-200 px-4 py-3"
+                >
+                  <div class="flex items-center gap-2">
+                    <span class="size-3 rounded-full bg-red-400"></span>
+                    <span class="size-3 rounded-full bg-yellow-400"></span>
+                    <span class="size-3 rounded-full bg-green-400"></span>
+
+                    <span class="h-5 w-px bg-slate-300"></span>
+
+                    <span class="text-sm font-medium text-slate-600">Template Code</span>
+                  </div>
+                </div>
+
+                <pre
+                  dir="ltr"
+                  class="overflow-x-auto bg-slate-100 p-5 text-sm leading-7 text-slate-700"
+                >
+<code>(treemenu name="main" depth="2")</code>
+  &lt;ul class="menu"&gt;
+    (template)
+    &lt;li class="menu-item (class) (active)"&gt;
+      &lt;a href="(link)"&gt;
+        &lt;img src="(icon)" alt=""&gt;
+        &lt;span&gt;(title)&lt;/span&gt;
+      &lt;/a&gt;
+
+      (haschildren)
+        &lt;span class="arrow"&gt;▼&lt;/span&gt;
+      (/haschildren)
+
+      (children)
+    &lt;/li&gt;
+    (/template)
+  &lt;/ul&gt;
+
+  (children)
+  &lt;ul class="submenu"&gt;
+    (template)
+    &lt;li class="submenu-item (class) (active)"&gt;
+      &lt;a href="(link)"&gt;(title)&lt;/a&gt;
+      (children)
+    &lt;/li&gt;
+    (/template)
+  &lt;/ul&gt;
+  (/children)
+
+  (empty)
+  &lt;p&gt;منویی برای نمایش وجود ندارد.&lt;/p&gt;
+  (/empty)
+<code>(/treemenu)</code></pre>
+              </div>
+            </div>
+
+            <!-- خروجی -->
+            <div class="space-y-5">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700"
+                >
+                  <i class="harmony-icon-chrome harmony-icon"></i>
+                </div>
+
+                <div>
+                  <h2 class="text-xs sm:text-sm md:text-xl font-bold text-slate-900">
+                    خروجی کد
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">
+                    مدل خروجی و نمایش در ساختار html
+                  </p>
+                </div>
+              </div>
+
+              <div class="overflow-hidden rounded-xl border border-slate-200">
+                <div
+                  class="flex items-center justify-between border-b border-slate-200 bg-slate-200 px-4 py-3"
+                >
+                  <div class="flex items-center gap-2">
+                    <span class="size-3 rounded-full bg-red-400"></span>
+                    <span class="size-3 rounded-full bg-yellow-400"></span>
+                    <span class="size-3 rounded-full bg-green-400"></span>
+
+                    <span class="h-5 w-px bg-slate-300"></span>
+
+                    <span class="text-sm font-medium text-slate-600">HTML Output</span>
+                  </div>
+                  <div>
+                    <a
+                      href="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                      data-video-lightbox
+                      data-title="فایل mp4 مستقیم"
+                      class="group inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-300 hover:bg-slate-700 hover:text-white hover:ring-slate-700 active:scale-95"
+                    >
+                      <i class="harmony-icon-play harmony-icon text-xl"></i>
+                      ویدئو
+                    </a>
+                  </div>
+                </div>
+
+                <pre
+                  dir="ltr"
+                  class="overflow-x-auto bg-slate-100 p-5 text-sm leading-7 text-slate-700"
+                >
+  &lt;ul class="menu"&gt;
+    &lt;li class="menu-item active"&gt;
+      &lt;a href="/"&gt;
+        &lt;img src="/icons/home.svg" alt=""&gt;
+        &lt;span&gt;صفحه اصلی&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="menu-item"&gt;
+      &lt;a href="/products"&gt;
+        &lt;img src="/icons/products.svg" alt=""&gt;
+        &lt;span&gt;محصولات&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;span class="arrow"&gt;▼&lt;/span&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li class="submenu-item"&gt;
+          &lt;a href="/products/category-1"&gt;دسته اول&lt;/a&gt;
+          &lt;ul class="submenu"&gt;
+            &lt;li class="submenu-item"&gt;
+              &lt;a href="/products/category-1/item-1"&gt;زیردسته اول&lt;/a&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li class="submenu-item"&gt;
+          &lt;a href="/products/category-2"&gt;دسته دوم&lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li class="menu-item"&gt;
+      &lt;a href="/contact"&gt;
+        &lt;img src="/icons/contact.svg" alt=""&gt;
+        &lt;span&gt;تماس با ما&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;</pre>
+              </div>
+            </div>
+
+            <!-- قالب اختصاصی سطوح -->
+            <div class="space-y-5 pt-5 border-t">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700"
+                >
+                  <i class="harmony-icon-code harmony-icon"></i>
+                </div>
+
+                <div>
+                  <h2 class="text-xs sm:text-sm md:text-xl font-bold text-slate-900">
+                    قالب اختصاصی هر سطح
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">
+                    شماره سطح را به children اضافه کنید. سطح‌های بدون قالب اختصاصی از children عمومی استفاده می‌کنند.
+                  </p>
+                </div>
+              </div>
+
+              <div class="overflow-hidden rounded-xl border border-slate-200">
+                <div
+                  class="flex items-center gap-2 border-b border-slate-200 bg-slate-200 px-4 py-3"
+                >
+                  <span class="size-3 rounded-full bg-red-400"></span>
+                  <span class="size-3 rounded-full bg-yellow-400"></span>
+                  <span class="size-3 rounded-full bg-green-400"></span>
+                  <span class="h-5 w-px bg-slate-300"></span>
+                  <span class="text-sm font-medium text-slate-600">children1 / children2</span>
+                </div>
+
+                <pre
+                  dir="ltr"
+                  class="overflow-x-auto bg-slate-100 p-5 text-sm leading-7 text-slate-700"
+                >
+<code>(children1)</code>
+  &lt;ul class="first-submenu"&gt;
+    (template)
+    &lt;li class="first-item"&gt;
+      &lt;a href="(link)"&gt;(title)&lt;/a&gt;
+      (children)
+    &lt;/li&gt;
+    (/template)
+  &lt;/ul&gt;
+<code>(/children1)</code>
+
+<code>(children2)</code>
+  &lt;ul class="second-submenu"&gt;
+    (template)
+    &lt;li class="second-item"&gt;
+      &lt;a href="(link)"&gt;(title)&lt;/a&gt;
+      (children)
+    &lt;/li&gt;
+    (/template)
+  &lt;/ul&gt;
+<code>(/children2)</code></pre>
+              </div>
+            </div>
+
+            <!-- نمایش شرطی و اطلاعات گروه -->
+            <div class="space-y-5 pt-5 border-t">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700"
+                >
+                  <i class="harmony-icon-code harmony-icon"></i>
+                </div>
+
+                <div>
+                  <h2 class="text-xs sm:text-sm md:text-xl font-bold text-slate-900">
+                    آیتم فعال و اطلاعات گروه
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">
+                    نمایش عنوان گروه، ویژگی آیتم فعال و پیام حالت بدون داده
+                  </p>
+                </div>
+              </div>
+
+              <div class="overflow-hidden rounded-xl border border-slate-200">
+                <div
+                  class="flex items-center gap-2 border-b border-slate-200 bg-slate-200 px-4 py-3"
+                >
+                  <span class="size-3 rounded-full bg-red-400"></span>
+                  <span class="size-3 rounded-full bg-yellow-400"></span>
+                  <span class="size-3 rounded-full bg-green-400"></span>
+                  <span class="h-5 w-px bg-slate-300"></span>
+                  <span class="text-sm font-medium text-slate-600">Template Code</span>
+                </div>
+
+                <pre
+                  dir="ltr"
+                  class="overflow-x-auto bg-slate-100 p-5 text-sm leading-7 text-slate-700"
+                >
+<code>(treemenu name="main")</code>
+  &lt;h2&gt;(title)&lt;/h2&gt;
+  &lt;ul&gt;
+    (template)
+    &lt;li class="menu-item (class) (active)" data-level="(level)" data-index="(index)"&gt;
+      &lt;a href="(link)" (isactive)aria-current="page"(/isactive)&gt;
+        (title)
+      &lt;/a&gt;
+      (children)
+    &lt;/li&gt;
+    (/template)
+  &lt;/ul&gt;
+
+  (children)
+  &lt;ul class="submenu"&gt;
+    (template)
+    &lt;li&gt;
+      &lt;a href="(link)"&gt;(title)&lt;/a&gt;
+      (children)
+    &lt;/li&gt;
+    (/template)
+  &lt;/ul&gt;
+  (/children)
+
+  (empty)
+  &lt;p&gt;منویی برای نمایش وجود ندارد.&lt;/p&gt;
+  (/empty)
+<code>(/treemenu)</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- start-links -->
         <section id="links" data-search="لینکز،پیوندها" class="card space-y-5">
