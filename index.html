@@ -8768,8 +8768,9 @@
           <div class="sm:px-3 space-y-5">
             <div>
               <pre>
-(itemcontent group="" firstclass="active")(/itemcontent)</pre
-              >
+(itemcontent group="name,code.root" firstclass="active")
+  (content from="" count="" group="(id),number,name" type="" order="")(/content)
+(/itemcontent)</pre>
             </div>
             <div
               class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2"
@@ -9759,7 +9760,7 @@
           <div class="sm:px-3 space-y-5">
             <div>
               <pre>
-(shop from="" count="" group="" order="asc،desc،rand،view،discount،size،weight،top،")</pre
+(shop from="" count="" group="" order="asc،desc،rand،view،discount،size،weight،top،")(/sop)</pre
               >
             </div>
             <p class="text-sm">
@@ -11321,7 +11322,9 @@
 
           <div class="sm:px-3 space-y-5">
             <div>
-              <pre>(itemshop group="" firstclass="active")(/itemshop)</pre>
+              <pre>(itemshop group="root,name,code" firstclass="active")
+  (shop from="" count="" group="(id),name,code" order="")(/sop)
+(/itemshop)</pre>
             </div>
             <div
               class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2"
