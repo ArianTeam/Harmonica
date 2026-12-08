@@ -68,6 +68,7 @@ function filterMenu() {
     searchMatches = [];
 
     sections.forEach((section) => {
+      if (section.closest('[hidden]')) return;
       if (section.id.toLowerCase().includes(input)) {
         searchMatches.push(section);
         return;
@@ -111,13 +112,97 @@ function filterMenu() {
     setActiveLink(link);
   }
 }
+// Switch the entire compiler reference between its V1 and V2 documentation.
+const compilerVersion = document.getElementById('compilerVersion');
+if (compilerVersion) {
+  const documents = document.querySelectorAll('[data-doc-version]');
+  const sidebar = document.querySelector('aside.sidebar');
+  const versionLabel = document.getElementById('currentCompilerVersion');
+  const menuTree = document.getElementById('menuTree');
+  const versionMenu = document.createElement('nav');
+  versionMenu.className = 'compiler-v2-menu';
+  versionMenu.setAttribute('aria-label', 'دستورهای V2');
+  document.querySelectorAll('#v2-sample-reference section[id]').forEach((section) => {
+    const link = document.createElement('a');
+    link.href = '#' + section.id;
+    link.textContent = section.querySelector('h2').textContent;
+    versionMenu.appendChild(link);
+  });
+  if (menuTree) menuTree.before(versionMenu);
+  const applyCompilerVersion = (version) => {
+    documents.forEach((document) => {
+      document.hidden = document.dataset.docVersion !== version;
+    });
+    if (sidebar) sidebar.hidden = false;
+    if (menuTree) menuTree.hidden = version !== 'v1';
+    versionMenu.hidden = version !== 'v2';
+    if (versionLabel) versionLabel.textContent = version.toUpperCase();
+    lastQuery = '';
+    compilerVersion.value = version;
+    try {
+      localStorage.setItem('harmonica-compiler-version', version);
+    } catch (_) {}
+  };
+  let initialVersion = 'v1';
+  try {
+    const savedVersion = localStorage.getItem('harmonica-compiler-version');
+    if (savedVersion === 'v1' || savedVersion === 'v2') initialVersion = savedVersion;
+  } catch (_) {}
+  applyCompilerVersion(initialVersion);
+  compilerVersion.addEventListener('change', () => applyCompilerVersion(compilerVersion.value));
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (_) {}
+  }
+
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(field);
+  field.select();
+  try {
+    if (!document.execCommand('copy')) throw new Error('Copy failed');
+  } finally {
+    field.remove();
+  }
+}
+
+document.querySelectorAll('pre').forEach((block) => {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'code-copy-wrapper';
+  block.before(wrapper);
+  wrapper.appendChild(block);
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'code-copy-button';
+  button.textContent = 'کپی کد';
+  button.setAttribute('aria-label', 'کپی تمام کد');
+  button.addEventListener('click', async () => {
+    try {
+      await copyText(block.textContent.replace(/^\s*\n/, '').replace(/\s+$/, ''));
+      showToast('کد کپی شد');
+    } catch (err) {
+      showToast('کپی کد انجام نشد');
+    }
+  });
+  wrapper.appendChild(button);
+});
+
 // start-coppy
 document.querySelectorAll('code').forEach((el) => {
+  if (el.closest('pre')) return;
   el.title = 'برای کپی کلیک کنید';
 
   el.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(el.textContent.trim());
+      await copyText(el.textContent.trim());
       showToast('کپی شد!');
     } catch (err) {
       console.error('خطا در کپی کردن متن:', err);

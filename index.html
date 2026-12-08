@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>مستندات Harmonica Transpiler V1</title>
+    <title>مستندات Harmonica Transpiler V1 و V2</title>
     <link rel="stylesheet" href="htemplate/Help/Assets/Css/App/output.css" />
+    <link rel="stylesheet" href="htemplate/Help/Assets/Css/App/compiler-reference.css" />
   </head>
   <body>
     <header
@@ -120,7 +121,8 @@
                   <li>
                     <a href="#signin">ورود کاربران</a>
                   </li>
-                </ul>
+                  <li><a href="#social">شبکه‌های اجتماعی</a></li>
+                  </ul>
               </li>
               <li>
                 <a href="#">صفحات</a>
@@ -277,6 +279,357 @@
       <div
         class="grid grid-cols-1 lg:px-10 place-content-start mt-16 lg:ms-72 py-5 lg:py-10 space-y-5"
       >
+        <section class="version-picker" aria-label="انتخاب نسخهٔ ترانسپایلر">
+          <div><label for="compilerVersion">نسخهٔ راهنما</label><p>دستورها و مثال‌ها را برای موتور موردنظر ببینید.</p></div>
+          <div class="version-select"><select id="compilerVersion" aria-controls="compiler-doc-v1 compiler-doc-v2">
+            <option value="v1">Harmonica V1</option>
+            <option value="v2">Harmonica V2</option>
+          </select></div>
+        </section>
+        <div id="compiler-doc-v2" data-doc-version="v2" hidden>
+        <div id="v2-sample-reference" class="v2-command-list">
+          <section id="v2-overview" class="card space-y-4"><h2 class="font-semibold text-slate-900">راهنمای موتور V2</h2><p class="text-sm text-slate-600 leading-7">موتور V2 مستقل از V1 اجرا می‌شود. دستورهای بلوکی با <code>&lt;@نام&gt;...&lt;/@نام&gt;</code> و فیلدها با <code>(نام)</code> نوشته می‌شوند. بدنهٔ دستور برای هر ردیف تکرار می‌شود؛ در صورت نبود داده، خروجی ردیفی تولید نمی‌شود. می‌توانید قالب ردیف را داخل <code>&lt;template&gt;</code> قرار دهید.</p><p class="text-sm text-slate-600 leading-7">برای بسیاری از فهرست‌ها <code>count</code> پیش‌فرض ۲۵ و بازهٔ ۱ تا ۵۰۰ دارد؛ پشتیبانی از <code>group</code>، <code>page</code> و <code>order</code> به دستور بستگی دارد. مقادیر متداول ترتیب <code>asc</code>، <code>desc</code> و <code>view</code> هستند. نام‌های قدیمی مانند <code>content</code>، <code>archive</code>، <code>shop</code> و <code>shopgroup</code> نیز به مسیرهای معادل V2 هدایت می‌شوند.</p><p class="text-sm text-slate-600 leading-7">مقادیر و دسترسی داده‌ها به سایت، تنظیمات و صفحهٔ جاری بستگی دارند. نمونه‌ها را در سایت آزمایشی با دادهٔ واقعی بررسی کنید.</p></section>
+          <section id="v2-megamenu" data-search="megamenu" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">منوی چندستونی <span dir="ltr">(megamenu)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@megamenu&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>class="dropdown-box show"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(name)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code> و <code>&lt;children&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@megamenu class="dropdown-box show"&gt;
+        &lt;template class="menu_tab"&gt;
+            &lt;li class="group"&gt;
+                &lt;a href="(link)" class="menu-item"&gt;(name)&lt;/a&gt;
+            &lt;/li&gt;
+        &lt;/template&gt;
+        &lt;children class="body_harmony_menu"&gt;
+            &lt;li&gt;
+                &lt;a href="(link)" class="submenu-item"&gt;(name)&lt;/a&gt;
+            &lt;/li&gt;
+        &lt;/children&gt;
+    &lt;/@megamenu&gt;</pre></div>
+          </section>
+          <section id="v2-menu" data-search="menu" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">منوی درختی <span dir="ltr">(menu)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@menu&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>class="nav"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(name)</code>، <code>(children)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code> و <code>&lt;children&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@menu class="nav"&gt;
+                &lt;template&gt;
+                    &lt;li class="group"&gt;
+                        &lt;a href="(link)" class="menu-item"&gt;(name)&lt;/a&gt;
+                        &lt;ul class="submenu"&gt;
+                            (children)
+                        &lt;/ul&gt;
+                    &lt;/li&gt;
+                &lt;/template&gt;
+                &lt;children&gt;
+                    &lt;li&gt;
+                        &lt;a href="(link)" class="submenu-item"&gt;(name)&lt;/a&gt;
+                        &lt;ul&gt;(children)&lt;/ul&gt;
+                    &lt;/li&gt;
+                &lt;/children&gt;
+            &lt;/@menu&gt;</pre></div>
+          </section>
+          <section id="v2-breadcrumb" data-search="breadcrumb" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">مسیر پیمایش <span dir="ltr">(breadcrumb)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@breadcrumb&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td>در نمونه پارامتری درج نشده است.</td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@breadcrumb&gt;
+            &lt;template&gt;
+                &lt;span&gt;&lt;a href="(link)"&gt;(title)&lt;/a&gt;&lt;/span&gt;
+                &lt;span class="mx-2"&gt;/&lt;/span&gt;
+            &lt;/template&gt;
+        &lt;/@breadcrumb&gt;</pre></div>
+          </section>
+          <section id="v2-shopgroup" data-search="shopgroup" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">گروه‌های فروشگاه <span dir="ltr">(shopgroup)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@shopgroup&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>depth="2"</code>، <code>order="desc"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(name)</code>، <code>(children)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code> و <code>&lt;children&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@shopgroup depth="2" order="desc"&gt;
+            &lt;template&gt;
+                &lt;li class="bg-white shadow p-4 rounded-lg hover:bg-gray-100 transition"&gt;
+                    &lt;a href="(link)" class="block font-bold text-red-600"&gt;
+                        (name)
+                    &lt;/a&gt;
+                    &lt;ul class="pl-4 mt-2 space-y-1"&gt;(children)&lt;/ul&gt;
+                &lt;/li&gt;
+            &lt;/template&gt;
+            &lt;children&gt;
+                &lt;li class="bg-gray-50 p-3 rounded hover:bg-gray-100 transition"&gt;
+                    &lt;a href="(link)" class="font-semibold text-blue-600"&gt;
+                        (title)
+                    &lt;/a&gt;
+                    &lt;p class="text-gray-500 text-sm"&gt;(description)&lt;/p&gt;
+                    &lt;ul class="pl-4 mt-1 space-y-1"&gt;(children)&lt;/ul&gt;
+                &lt;/li&gt;
+            &lt;/children&gt;
+        &lt;/@shopgroup&gt;</pre></div>
+          </section>
+          <section id="v2-contentgroup" data-search="contentgroup" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">گروه‌های محتوا <span dir="ltr">(contentgroup)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@contentgroup&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>depth="2"</code>، <code>order="desc"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(name)</code>، <code>(children)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code> و <code>&lt;children&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@contentgroup depth="2" order="desc"&gt;
+            &lt;template&gt;
+                &lt;li class="bg-white shadow p-4 rounded-lg hover:bg-gray-100 transition"&gt;
+                    &lt;a href="(link)" class="block font-bold text-red-600"&gt;
+                        (name)
+                    &lt;/a&gt;
+                    &lt;ul class="pl-4 mt-2 space-y-1"&gt;(children)&lt;/ul&gt;
+                &lt;/li&gt;
+            &lt;/template&gt;
+            &lt;children&gt;
+                &lt;li class="bg-gray-50 p-3 rounded hover:bg-gray-100 transition"&gt;
+                    &lt;a href="(link)" class="font-semibold text-blue-600"&gt;
+                        (title)
+                    &lt;/a&gt;
+                    &lt;p class="text-gray-500 text-sm"&gt;(description)&lt;/p&gt;
+                    &lt;ul class="pl-4 mt-1 space-y-1"&gt;(children)&lt;/ul&gt;
+                &lt;/li&gt;
+            &lt;/children&gt;
+        &lt;/@contentgroup&gt;</pre></div>
+          </section>
+          <section id="v2-page" data-search="page" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">صفحهٔ محتوا <span dir="ltr">(page)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@page&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>id="159829"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code>، <code>(editor)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@page id="159829"&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item" style="text-decoration:none"&gt;
+                &lt;h1 style="color:red"&gt;(title)&lt;/h1&gt;
+            &lt;/a&gt;
+            &lt;p&gt;(description)&lt;/p&gt;
+            &lt;!--&lt;p&gt;(editor)&lt;/p&gt;--&gt;
+        &lt;/template&gt;
+    &lt;/@page&gt;</pre></div>
+          </section>
+          <section id="v2-pagemetadata" data-search="pagemetadata" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">ویژگی‌های صفحه <span dir="ltr">(pagemetadata)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@pagemetadata&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>id="159829"</code></td></tr><tr><td>فیلدها</td><td><code>(row)</code>، <code>(name)</code>، <code>(value)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@pagemetadata id="159829"&gt;
+        &lt;template&gt;
+            &lt;div class="flex gap-5"&gt;
+                &lt;span&gt;(row)&lt;/span&gt;
+                &lt;span&gt;(name)&lt;/span&gt;
+                &lt;span&gt;(value)&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/template&gt;
+    &lt;/@pagemetadata&gt;</pre></div>
+          </section>
+          <section id="v2-productpage" data-search="productpage" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">صفحهٔ محصول <span dir="ltr">(productpage)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@productpage&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>id="23945"</code></td></tr><tr><td>فیلدها</td><td><code>(simage)</code>، <code>(link)</code>، <code>(title)</code>، <code>(description)</code>، <code>(editor)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@productpage id="23945"&gt;
+        &lt;template&gt;
+            &lt;div&gt;
+                &lt;img src="(simage)" class="size-15" /&gt;
+                &lt;a href="(link)" class="item" style="text-decoration:none"&gt;
+                    &lt;h1 style="color:red"&gt;(title)&lt;/h1&gt;
+                &lt;/a&gt;
+                &lt;p&gt;(description)&lt;/p&gt;
+                &lt;!--&lt;p&gt;(editor)&lt;/p&gt;--&gt;
+            &lt;/div&gt;
+        &lt;/template&gt;
+    &lt;/@productpage&gt;</pre></div>
+          </section>
+          <section id="v2-productmetadata" data-search="productmetadata" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">ویژگی‌های محصول <span dir="ltr">(productmetadata)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@productmetadata&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>id="23945"</code></td></tr><tr><td>فیلدها</td><td><code>(id)</code>، <code>(name)</code>، <code>(value)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@productmetadata id="23945"&gt;
+        &lt;template&gt;
+            &lt;div class="flex gap-5"&gt;
+                &lt;span&gt;(name)&lt;/span&gt;
+                &lt;span&gt;(value)&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/template&gt;
+    &lt;/@productmetadata&gt;</pre></div>
+          </section>
+          <section id="v2-contact" data-search="contact" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">صفحهٔ تماس <span dir="ltr">(contact)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@contact&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td>در نمونه پارامتری درج نشده است.</td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code>، <code>(editor)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@contact&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item" style="text-decoration:none"&gt;
+                &lt;h1 style="color:red"&gt;(title)&lt;/h1&gt;
+            &lt;/a&gt;
+            &lt;p&gt;(description)&lt;/p&gt;
+            &lt;p&gt;(editor)&lt;/p&gt;
+        &lt;/template&gt;
+    &lt;/@contact&gt;</pre></div>
+          </section>
+          <section id="v2-about" data-search="about" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">صفحهٔ درباره <span dir="ltr">(about)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@about&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td>در نمونه پارامتری درج نشده است.</td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code>، <code>(editor)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@about&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item" style="text-decoration:none"&gt;
+                &lt;h1 style="color:red"&gt;(title)&lt;/h1&gt;
+            &lt;/a&gt;
+            &lt;p&gt;(description)&lt;/p&gt;
+            &lt;p&gt;(editor)&lt;/p&gt;
+        &lt;/template&gt;
+    &lt;/@about&gt;</pre></div>
+          </section>
+          <section id="v2-story" data-search="story" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">استوری <span dir="ltr">(story)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@story&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>count="3"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@story count="3"&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item" style="text-decoration:none"&gt;
+                &lt;h1 style="color:red"&gt;(title)&lt;/h1&gt;
+                &lt;p&gt;(description)&lt;/p&gt;
+            &lt;/a&gt;
+        &lt;/template&gt;
+    &lt;/@story&gt;</pre></div>
+          </section>
+          <section id="v2-gallerylist" data-search="gallerylist" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">فهرست گالری <span dir="ltr">(gallerylist)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@gallerylist&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>count="3"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@gallerylist count="3"&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item" style="text-decoration:none"&gt;
+                &lt;h1 style="color:red"&gt;(title)&lt;/h1&gt;
+                &lt;p&gt;(description)&lt;/p&gt;
+            &lt;/a&gt;
+        &lt;/template&gt;
+    &lt;/@gallerylist&gt;</pre></div>
+          </section>
+          <section id="v2-searchlist" data-search="searchlist" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">فهرست جستجو <span dir="ltr">(searchlist)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@searchlist&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>count="3"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@searchlist count="3"&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item" style="text-decoration:none"&gt;
+                &lt;h1 style="color:red"&gt;(title)&lt;/h1&gt;
+                &lt;p&gt;(description)&lt;/p&gt;
+            &lt;/a&gt;
+        &lt;/template&gt;
+    &lt;/@searchlist&gt;</pre></div>
+          </section>
+          <section id="v2-blog" data-search="blog" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">فهرست مطالب <span dir="ltr">(blog)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@blog&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>from="1"</code>، <code>count="3"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@blog from="1" count="3"&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item" style="text-decoration:none"&gt;
+                &lt;h1 style="color:red"&gt;(title)&lt;/h1&gt;
+                &lt;p&gt;(description)&lt;/p&gt;
+            &lt;/a&gt;
+        &lt;/template&gt;
+    &lt;/@blog&gt;</pre></div>
+          </section>
+          <section id="v2-product" data-search="product" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">فهرست محصولات <span dir="ltr">(product)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@product&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>from="1"</code>، <code>count="3"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@product from="1" count="3"&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item"&gt;
+                &lt;h1&gt;(title)&lt;/h1&gt;
+                &lt;p&gt;(description)&lt;/p&gt;
+            &lt;/a&gt;
+        &lt;/template&gt;
+    &lt;/@product&gt;</pre></div>
+          </section>
+          <section id="v2-bloglist" data-search="bloglist" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">لیست مطالب <span dir="ltr">(bloglist)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@bloglist&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>count="2"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@bloglist count="2"&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item"&gt;
+                &lt;h1&gt;(title)&lt;/h1&gt;
+                &lt;p&gt;(description)&lt;/p&gt;
+            &lt;/a&gt;
+        &lt;/template&gt;
+    &lt;/@bloglist&gt;</pre></div>
+          </section>
+          <section id="v2-productlist" data-search="productlist" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5"><span class="badge badge_information">دستور V2</span><h2 class="text-sm sm:text-lg font-semibold">لیست محصولات <span dir="ltr">(productlist)</span></h2></div>
+            <div class="sm:px-3 space-y-3"><p class="text-sm text-slate-600 leading-7">پارامترها و فیلدهای موجود در نمونهٔ <code>&lt;@productlist&gt;</code> در جدول آمده‌اند؛ شناسه‌ها و کلاس‌ها را مطابق سایت خود تنظیم کنید.</p><div class="help_box_table"><div class="help_table_wrapper"><table class="help_table"><thead><tr><th>بخش</th><th>مقادیر موجود در نمونه</th></tr></thead><tbody><tr><td>پارامترها</td><td><code>count="2"</code></td></tr><tr><td>فیلدها</td><td><code>(link)</code>، <code>(title)</code>، <code>(description)</code></td></tr><tr><td>الگو</td><td><code>&lt;template&gt;</code></td></tr></tbody></table></div></div><pre>&lt;@productlist count="2"&gt;
+        &lt;template&gt;
+            &lt;a href="(link)" class="item"&gt;
+                &lt;h1&gt;(title)&lt;/h1&gt;
+                &lt;p&gt;(description)&lt;/p&gt;
+            &lt;/a&gt;
+        &lt;/template&gt;
+    &lt;/@productlist&gt;</pre></div>
+          </section>
+          <section id="v2-treemenu" data-search="منوی درختی treemenu" class="card space-y-4">
+            <h2 class="font-semibold">منوی درختی پیشرفته <span dir="ltr">(treemenu)</span></h2>
+            <p class="text-sm">با <code>id</code> یا <code>name</code> گروه منو و با <code>depth</code> عمق را مشخص کنید؛ بدون شناسه یا نام، منوی اصلی انتخاب می‌شود. مقدار پیش‌فرض عمق ۱ است و حداکثر ۳۲ پذیرفته می‌شود. هم‌زمان از <code>id</code> و <code>name</code> استفاده نکنید. فیلدها شامل <code>(title)</code>، <code>(link)</code>، <code>(children)</code>، <code>(level)</code> و <code>(active)</code> هستند.</p>
+            <pre>&lt;@treemenu depth="2"&gt;
+  &lt;ul&gt;&lt;template&gt;&lt;li&gt;&lt;a href="(link)"&gt;(title)&lt;/a&gt;(children)&lt;/li&gt;&lt;/template&gt;&lt;/ul&gt;
+  &lt;children&gt;&lt;ul&gt;&lt;items&gt;&lt;li&gt;&lt;a href="(link)"&gt;(title)&lt;/a&gt;&lt;/li&gt;&lt;/items&gt;&lt;/ul&gt;&lt;/children&gt;
+&lt;/@treemenu&gt;</pre>
+          </section>
+          <section id="v2-related" data-search="مرتبط relatedproduct relatedcontent compare favorite" class="card space-y-4">
+            <h2 class="font-semibold">داده‌های مرتبط و فهرست کاربر</h2>
+            <p class="text-sm"><code>relatedproduct</code> و <code>relatedcontent</code> داده‌های مرتبط را بر اساس زمینهٔ جاری ارائه می‌کنند. <code>favorite</code> و <code>compare</code> محصولات فهرست کاربر را برمی‌گردانند؛ دسترسی آنها به وضعیت کاربر و داده‌های سایت وابسته است.</p>
+            <pre>&lt;@relatedproduct count="4"&gt;
+  &lt;template&gt;&lt;a href="(link)"&gt;(name)&lt;/a&gt;&lt;/template&gt;
+&lt;/@relatedproduct&gt;
+
+&lt;@favorite count="10"&gt;
+  &lt;template&gt;&lt;a href="(link)"&gt;(title)&lt;/a&gt;&lt;/template&gt;
+&lt;/@favorite&gt;</pre>
+          </section>
+          <section id="v2-productfeatures" data-search="ویژگی محصول productfeatures property" class="card space-y-4">
+            <h2 class="font-semibold">ویژگی‌های محصول <span dir="ltr">(productfeatures)</span></h2>
+            <p class="text-sm">با <code>id</code> شناسهٔ محصول را تعیین کنید؛ در صورت حذف آن، شناسهٔ زمینهٔ جاری استفاده می‌شود. فیلدها شامل <code>(id)</code>، <code>(name)</code>، <code>(value)</code>، <code>(type)</code> و <code>(icon)</code> هستند؛ <code>(title)</code> و <code>(description)</code> معادل نام و مقدارند.</p>
+            <pre>&lt;@productfeatures id="123"&gt;
+  &lt;template&gt;&lt;li&gt;(name): (value)&lt;/li&gt;&lt;/template&gt;
+&lt;/@productfeatures&gt;</pre>
+          </section>
+          <section id="v2-productmodels" data-search="مدل محصول productmodels" class="card space-y-4">
+            <h2 class="font-semibold">مدل‌های محصول <span dir="ltr">(productmodels)</span></h2>
+            <p class="text-sm">شناسهٔ محصول را با <code>id</code> مشخص کنید یا از شناسهٔ زمینهٔ جاری استفاده کنید. فیلدهای مدل شامل <code>(id)</code>، <code>(name)</code>، <code>(price)</code>، <code>(firstprice)</code>، <code>(number)</code>، <code>(color)</code> و <code>(codeproduct)</code> است.</p>
+            <pre>&lt;@productmodels id="123"&gt;
+  &lt;template&gt;&lt;li&gt;(name) — (price)&lt;/li&gt;&lt;/template&gt;
+&lt;/@productmodels&gt;</pre>
+          </section>
+          <section id="v2-media" data-search="رسانه تصویر ویدئو productmedia contentmedia" class="card space-y-4">
+            <h2 class="font-semibold">رسانهٔ محصول و محتوا</h2>
+            <p class="text-sm">در <code>productmedia</code> و <code>contentmedia</code>، پارامتر <code>group</code> شناسهٔ محصول یا محتوا و <code>count</code> حداکثر تعداد است. فیلدهای مشترک عبارت‌اند از <code>(id)</code>، <code>(title)</code>، <code>(description)</code>، <code>(file)</code>، <code>(cover)</code>، <code>(mediatype)</code> و <code>(filesize)</code>.</p>
+            <pre>&lt;@productmedia group="123" count="10"&gt;
+  &lt;template&gt;&lt;a href="(file)"&gt;(title)&lt;/a&gt;&lt;/template&gt;
+&lt;/@productmedia&gt;
+
+&lt;@contentmedia group="456" count="10"&gt;
+  &lt;template&gt;&lt;a href="(file)"&gt;(title)&lt;/a&gt;&lt;/template&gt;
+&lt;/@contentmedia&gt;</pre>
+          </section>
+          <section id="v2-slider" data-search="اسلایدر slider button" class="card space-y-4">
+            <h2 class="font-semibold">اسلایدر <span dir="ltr">(slider)</span></h2>
+            <p class="text-sm">با <code>id</code> یا <code>name</code> اسلایدر را انتخاب کنید؛ بدون آن اسلایدر پیش‌فرض انتخاب می‌شود. فیلدهای هر اسلاید شامل <code>(title)</code>، <code>(text)</code>، <code>(desktop)</code>، <code>(mobile)</code>، <code>(link)</code> و <code>(buttons)</code> است.</p>
+            <pre>&lt;@slider name="home"&gt;
+  &lt;template&gt;
+    &lt;article&gt;&lt;img src="(desktop)" alt=""&gt;&lt;h2&gt;(title)&lt;/h2&gt;&lt;p&gt;(text)&lt;/p&gt;(buttons)&lt;/article&gt;
+  &lt;/template&gt;
+&lt;/@slider&gt;</pre>
+          </section>
+          <section id="v2-form" data-search="فرم form" class="card space-y-4">
+            <h2 class="font-semibold">فرم <span dir="ltr">(form)</span></h2>
+            <p class="text-sm">شناسهٔ عددی فرم فعال در <code>id</code> الزامی است. <code>(html)</code> خروجی فرم، <code>(caption)</code> عنوان و <code>(massage)</code> پیام موفقیت است. نام تابع اختیاری <code>callback</code> باید یک نام معتبر JavaScript باشد.</p>
+            <pre>&lt;@form id="123"&gt;
+  &lt;template&gt;&lt;h2&gt;(caption)&lt;/h2&gt;(html)&lt;/template&gt;
+&lt;/@form&gt;</pre>
+          </section>
+          <section id="v2-poll" data-search="نظرسنجی بازخورد poll feedback items" class="card space-y-4">
+            <h2 class="font-semibold">نظرسنجی و گزینه‌ها</h2>
+            <p class="text-sm">بلوک <code>poll</code> نخستین پرسش فعال و <code>feedback</code> پرسش مرتبط با صف کاربر یا پرسش فعال را نمایش می‌دهد. درون هرکدام، <code>items</code> گزینه‌ها را تکرار می‌کند. فیلد پرسش <code>(question)</code> و فیلدهای گزینه <code>(id)</code>، <code>(title)</code>، <code>(emoji)</code> و <code>(nextid)</code> هستند.</p>
+            <pre>&lt;@poll&gt;
+  &lt;h3&gt;(question)&lt;/h3&gt;
+  &lt;@items&gt;&lt;label&gt;&lt;input type="radio" name="hpollitam" value="(id)"&gt;(title)&lt;/label&gt;&lt;/@items&gt;
+&lt;/@poll&gt;</pre>
+            <p class="text-sm">این نمونه نمایش گزینه‌ها را نشان می‌دهد؛ برای ثبت پاسخ، سازوکار فرم و اسکریپت سایت نیز لازم است.</p>
+          </section>
+          <section id="v2-date" data-search="تاریخ date شمسی میلادی قمری" class="card space-y-4">
+            <h2 class="font-semibold">تاریخ <span dir="ltr">(date)</span></h2>
+            <p class="text-sm"><code>type</code> یکی از <code>shamsi</code>، <code>miladi</code> یا <code>ghamary</code>، و <code>lang</code> برابر <code>fa</code> یا <code>en</code> است. <code>mode="text"</code> نام ماه را نمایش می‌دهد؛ پیش‌فرض‌ها به‌ترتیب شمسی، فارسی و عددی هستند. بدون <code>value</code> یا با تاریخ نامعتبر، تاریخ فعلی استفاده می‌شود.</p>
+            <pre>&lt;@date type="shamsi" lang="fa" mode="text"&gt;(day) (month) (year)&lt;/@date&gt;</pre>
+          </section>
+          <section id="v2-exchange" data-search="نرخ ارز exchange طلا رمزارز" class="card space-y-4">
+            <h2 class="font-semibold">نرخ ارز و بازار <span dir="ltr">(exchange)</span></h2>
+            <p class="text-sm">کلیدهای موجود در دادهٔ نرخ را با ویرگول در <code>items</code> بنویسید. بدنه برای هر کلید معتبر و موجود تکرار می‌شود؛ فیلدها <code>(title)</code>، <code>(price)</code>، <code>(trend)</code> و <code>(trendpercent)</code> هستند. کلیدهای ناموجود و تکراری حذف می‌شوند.</p>
+            <pre>&lt;@exchange items="usd,eur"&gt;
+  &lt;div class="(trend)"&gt;(title): (price) — (trendpercent)%&lt;/div&gt;
+&lt;/@exchange&gt;</pre>
+          </section>
+          <section id="v2-table" data-search="جدول sheet table" class="card space-y-4">
+            <h2 class="font-semibold">جدول <span dir="ltr">(table)</span></h2>
+            <p class="text-sm">با شناسهٔ شیت، جدول HTML آماده تولید می‌شود. در صورت نیاز شناسهٔ محتوای مرتبط را با <code>cid</code> تعیین کنید.</p>
+            <pre>&lt;@table id="123"&gt;&lt;/@table&gt;</pre>
+          </section>
+          <section id="v2-request" data-search="پارامتر query form درخواست" class="card space-y-4">
+            <h2 class="font-semibold">مقادیر درخواست</h2>
+            <p class="text-sm">درخواست وب می‌تواند با <code>(query_نام)</code> و <code>(form_نام)</code> خوانده شود. این مقادیر پیش از درج در خروجی HTML رمزگذاری می‌شوند.</p>
+            <pre>&lt;p&gt;جست‌وجو: (query_q)&lt;/p&gt;</pre>
+          </section>
+          <section id="v2-social" data-search="social socialicon شبکه اجتماعی" class="card space-y-4">
+            <h2 class="font-semibold">پروفایل شبکه‌های اجتماعی</h2>
+            <p class="text-sm">کلید پایدار پروفایل فعال را به جای <code>instagram-main</code> قرار دهید. <code>social_</code> نشانی پروفایل و <code>socialicon_</code> نشانی تصویر آن را برمی‌گرداند.</p>
+            <pre>&lt;a href="(social_instagram-main)"&gt;&lt;img src="(socialicon_instagram-main)" alt="اینستاگرام"&gt;&lt;/a&gt;</pre>
+          </section>
+          <section id="v2-countdown" data-search="شمارش معکوس countdown تخفیف" class="card space-y-4">
+            <h2 class="font-semibold">وضعیت شمارش معکوس <span dir="ltr">(countdown)</span></h2>
+            <p class="text-sm">در کد فعلی، شمارش معکوس پس از پارسر اجرا می‌شود؛ اما خود پارسر این دستور را به یک مجموعه بدون مسیر داده اختصاصی می‌فرستد. در نتیجه استفادهٔ مستقیم از آن در قالب فعلاً قابل اتکا نیست و تا اصلاح مسیر اجرا نباید به خروجی آن تکیه کرد.</p>
+          </section>
+        </div>
+        </div>
+        <div id="compiler-doc-v1" data-doc-version="v1" class="compiler-shared-docs">
         <!-- شروع عمومی -->
 
         <!-- مقدمه -->
@@ -300,7 +653,7 @@
               class="text-sm sm:text-lg font-semibold text-slate-900"
               dir="auto"
             >
-              Harmonica V1
+              Harmonica <span id="currentCompilerVersion">V1</span>
             </h2>
           </div>
 
@@ -948,6 +1301,12 @@
                     </thead>
                     <tbody>
                       <tr>
+                        <td>آدرس</td>
+                        <td><code>(address)</code></td>
+                        <td>تلفن</td>
+                        <td><code>(tel)</code></td>
+                      </tr>
+                      <tr>
                         <td>عنوان سایت</td>
                         <td><code>(sitetitle)</code></td>
                         <td>کلمات کلیدی</td>
@@ -959,30 +1318,10 @@
                         <td>ایمیل</td>
                         <td><code>(email)</code></td>
                       </tr>
-                      <tr>
-                        <td>آدرس</td>
-                        <td><code>(address)</code></td>
-                        <td>لینک پیام‌رسان</td>
-                        <td><code>(telegram)</code></td>
-                      </tr>
-                      <tr>
-                        <td>واتساپ</td>
-                        <td><code>(whatsapp)</code></td>
-                        <td>اینستاگرام</td>
-                        <td><code>(instagram)</code></td>
-                      </tr>
-                      <tr>
-                        <td>لینکدین</td>
-                        <td><code>(linkedin)</code></td>
-                        <td>فیسبوک</td>
-                        <td><code>(facebook)</code></td>
-                      </tr>
-                      <tr>
-                        <td>توییتر</td>
-                        <td><code>(twitter)</code></td>
-                        <td>تلفن</td>
-                        <td><code>(tel)</code></td>
-                      </tr>
+
+
+
+
                       <tr>
                         <td>تلفن</td>
                         <td><code>(phone)</code></td>
@@ -4269,13 +4608,15 @@
               <strong>توضیح کوتاه:</strong>
               نمایش گزینه‌های یک نظرسنجی/بازخورد فعال. کد بین
               <code>(feedback)</code> و <code>(/feedback)</code> به‌عنوان
-              template در نظر گرفته می‌شود و به ازای هر گزینه‌ی همان سوال یک بار
-              تکرار و رندر می‌شود.
+              بدنهٔ سؤال است؛ فقط محتوای بین <code>(items)</code> و
+              <code>(/items)</code> برای هر گزینه تکرار می‌شود.
             </p>
             <p class="text-sm">
-              <strong>رفتار:</strong> عنوان و شناسه‌ی خودِ سوال از جدول
+              <strong>رفتار:</strong> عنوان و شناسه‌ی خودِ سؤال از جدول
               <code>Poll_Question</code> و گزینه‌های آن از جدول
-              <code>Poll_Items</code> خوانده می‌شوند.
+              <code>Poll_Items</code> خوانده می‌شوند. <code>(id)</code> بیرون
+              بلوک <code>items</code> شناسهٔ سؤال و داخل آن شناسهٔ گزینه است.
+              برای انتخاب سؤال مشخص از <code>(feedback id="123")</code> استفاده کنید.
             </p>
 
             <div class="space-y-5 pt-5 border-t">
@@ -4388,14 +4729,15 @@
                   class="overflow-x-auto bg-slate-100 p-5 text-sm leading-7 text-slate-700"
                 >
 (feedback)
-  &lt;h2 &gt;(question)&lt;/h2&gt;
-    &lt;div &gt;&lt;/div&gt;
-      &lt;input type="radio" name="feedback" data-hid="(id)" next-id="(nextid)"&gt; 
-      &lt;span&gt;(emoji)&lt;/span&gt;
-      &lt;span&gt;(title)&lt;/span&gt;
-    &lt;/div&gt;
-  (/feedback)
-&lt;button type="button" class="hfeedbackbtn" data-hid="(id)"&gt;ثبت نظر&lt;/button&gt;</pre
+  &lt;h2&gt;(question)&lt;/h2&gt;
+  (items)
+    &lt;label&gt;
+      &lt;input type="radio" name="poll" value="(id)" data-nextid="(nextid)"&gt;
+      &lt;span&gt;(emoji) (title)&lt;/span&gt;
+    &lt;/label&gt;
+  (/items)
+  &lt;button type="button" class="hfeedbackbtn" data-hid="(id)"&gt;ثبت نظر&lt;/button&gt;
+(/feedback)</pre
                 >
               </div>
             </div>
@@ -4450,19 +4792,15 @@
                 <pre
                   class="overflow-x-auto bg-slate-100 p-5 text-sm leading-7 text-slate-700"
                 >
-&lt;section&gt;
-  &lt;h3&gt;(titlefeedback1)&lt;/h3&gt;
-  <code>(feedback)</code>
-    &lt;div class="item"&gt;(title)&lt;/div&gt;
-  <code>(/feedback)</code>
-&lt;/section&gt;
+(feedback id="123")
+  &lt;h3&gt;(question)&lt;/h3&gt;
+  (items)&lt;div class="item"&gt;(title)&lt;/div&gt;(/items)
+(/feedback)
 
-&lt;section&gt;
-  &lt;h3&gt;(titlefeedback2)&lt;/h3&gt;
-  (feedback)
-    &lt;button data-id="(id)"&gt;(emoji) (title)&lt;/button&gt;
-  <code>(/feedback)</code>
-&lt;/section&gt;</pre
+(feedback id="456")
+  &lt;h3&gt;(question)&lt;/h3&gt;
+  (items)&lt;div class="item"&gt;(emoji) (title)&lt;/div&gt;(/items)
+(/feedback)</pre
                 >
               </div>
             </div>
@@ -4476,6 +4814,7 @@
                   <code>(feedback)</code> دیگری داخل آن قرار دهید. برای چند
                   نظرسنجی، بلوک‌ها را پشت سر هم قرار دهید.
                 </li>
+                <li>برای ثبت پاسخ، اسکریپت <code>(bootloader)</code> باید در قالب بارگذاری شده باشد. انتخاب گزینهٔ بازخورد در اسکریپت فعلی در کل صفحه انجام می‌شود؛ در نمایش چند فرم، تداخل گزینه‌ها را بررسی کنید.</li>
               </ul>
             </div>
           </div>
@@ -4519,7 +4858,10 @@
             </p>
             <p class="text-sm">
               <strong>رفتار:</strong> داده‌ها از <code>Poll_Question</code> و
-              <code>Poll_Items</code> برای دامنه فعلی خوانده می‌شوند.
+              <code>Poll_Items</code> برای دامنه فعلی خوانده می‌شوند. برای سؤال
+              مشخص از <code>(poll id="123")</code> استفاده کنید؛ در غیر این
+              صورت سؤال فعال بر اساس تنظیمات انتخاب می‌شود. <code>(id)</code>
+              داخل <code>(items)</code> شناسهٔ گزینه و بیرون آن شناسهٔ سؤال است.
             </p>
 
             <div class="space-y-5 pt-5 border-t">
@@ -4630,7 +4972,7 @@
   &lt;h2&gt;(question)&lt;/h2&gt;
   <code>(items)</code>
     &lt;label&gt;
-        &lt;input type="radio" name="poll" value="(id)"&gt;
+        &lt;input type="radio" name="hpollitam" value="(id)"&gt;
         &lt;span&gt;(emoji)&lt;/span&gt;
         &lt;span&gt;(title)&lt;/span&gt;
     &lt;/label&gt;
@@ -4640,10 +4982,7 @@
               </div>
             </div>
           </div>
-          <div class="card_alert">
-            <strong>نکته:</strong> پیاده‌سازی واقعی با نام CompilePollItem آمده
-            است، نه CompileItemPoll.
-          </div>
+          <div class="card_alert"><strong>نکته:</strong> بدنهٔ گزینه‌ها باید داخل <code>(items)</code> قرار گیرد؛ این بلوک برای هر گزینه تکرار می‌شود. برای ثبت رأی، <code>(bootloader)</code> را بارگذاری کنید و نام ورودی را دقیقاً <code>hpollitam</code> بگذارید.</div>
         </section>
         <!-- end-pooll -->
 
@@ -5521,15 +5860,15 @@
                     <tbody>
                       <tr>
                         <td>افزودن کلاسه ul اصلی</td>
-                        <td><code>(masterclass)</code></td>
+                        <td><code>masterclass="..."</code></td>
                         <td>افزودن کلاس به تمام li</td>
-                        <td><code>(liclass)</code></td>
+                        <td><code>liclass="..."</code></td>
                       </tr>
                       <tr>
                         <td>افزودن کلاس به ul زیر منو</td>
-                        <td><code>(ulclass)</code></td>
+                        <td><code>ulclass="..."</code></td>
                         <td>افزودن کلاس به تگ a</td>
-                        <td><code>(aclass)</code></td>
+                        <td><code>aclass="..."</code></td>
                       </tr>
                     </tbody>
                   </table>
@@ -5676,16 +6015,16 @@
                     <tbody>
                       <tr>
                         <td>افزودن کلاسه ul اصلی</td>
-                        <td><code>(masterclass)</code></td>
+                        <td><code>masterclass="..."</code></td>
                         <td>افزودن کلاس به تمام li</td>
-                        <td><code>(liclass)</code></td>
+                        <td><code>liclass="..."</code></td>
                       </tr>
 
                       <tr>
                         <td>افزودن کلاس به ul زیر منو</td>
-                        <td><code>(ulclass)</code></td>
+                        <td><code>ulclass="..."</code></td>
                         <td>افزودن کلاس به تگ a</td>
-                        <td><code>(aclass)</code></td>
+                        <td><code>aclass="..."</code></td>
                       </tr>
                     </tbody>
                   </table>
@@ -6043,7 +6382,7 @@
         (editor)
     &lt;/div&gt;
     &lt;div&gt;
-        &lt;del&gt;(firstprice)&lt; (hasdiscount) /del&gt;
+        &lt;del (isfirstprice)&gt;(firstprice)&lt;/del&gt;
         &lt;strong&gt;(price)&lt;/strong&gt;
         &lt;span&gt;(discount)% تخفیف&lt;/span&gt;
     &lt;/div&gt;
@@ -7464,7 +7803,7 @@
         (editor)
       &lt;/div&gt;
       &lt;div&gt;
-        &lt;del&gt;(firstprice)&lt; (hasdiscount) /del&gt;
+        &lt;del (isfirstprice)&gt;(firstprice)&lt;/del&gt;
         &lt;strong&gt;(price)&lt;/strong&gt;
         &lt;span&gt;(discount)% تخفیف&lt;/span&gt;
       &lt;/div&gt;
@@ -8372,7 +8711,7 @@
                       <tr>
                         <td>لینک صفحه</td>
                         <td><code>(link)</code></td>
-                        <td>نویسنده</td>
+                        <td>مقدار ثابت Search</td>
                         <td><code>(writer)</code></td>
                       </tr>
 
@@ -8393,15 +8732,8 @@
                       <tr>
                         <td>تاریخ فارسی</td>
                         <td><code>(pdate)</code></td>
-                        <td>تاریخ فارسی قالب‌بندی‌شده</td>
-                        <td><code>(fadate)</code></td>
-                      </tr>
-
-                      <tr>
-                        <td>تاریخ میلادی</td>
-                        <td><code>(endate)</code></td>
-                        <td>ساعت انتشار</td>
-                        <td><code>(time)</code></td>
+                        <td>تصویر نتیجه</td>
+                        <td><code>(image)</code></td>
                       </tr>
                       <tr>
                         <td>وضعیت تصویر</td>
@@ -8491,9 +8823,6 @@
     &lt;div&gt;
         &lt;span&gt;تاریخ: (date)&lt;/span&gt;
         &lt;span&gt;تاریخ فارسی: (pdate)&lt;/span&gt;
-        &lt;span&gt;تاریخ فارسی قالب‌بندی‌شده: (fadate)&lt;/span&gt;
-        &lt;span&gt;تاریخ میلادی: (endate)&lt;/span&gt;
-        &lt;span&gt;ساعت انتشار: (time)&lt;/span&gt;
     &lt;/div&gt;
   &lt;/article&gt;
 <code>(/search)</code></pre>
@@ -8924,13 +9253,13 @@
                       </tr>
                       <tr>
                         <td>عنوان ضمیمه اول</td>
-                        <td><code>(text1)</code></td>
+                        <td><code>(attachcaption1)</code></td>
                         <td>فایل ضمیمه دوم</td>
                         <td><code>(attach2)</code></td>
                       </tr>
                       <tr>
                         <td>عنوان ضمیمه دوم</td>
-                        <td><code>(text2)</code></td>
+                        <td><code>(attachcaption2)</code></td>
                       </tr>
                     </tbody>
                   </table>
@@ -9025,8 +9354,8 @@
         &lt;span&gt;زمان: (time)&lt;/span&gt;
     &lt;/div&gt;
     &lt;div&gt;
-        &lt;a href="(attach1)"&gt;(text1)&lt;/a&gt;
-        &lt;a href="(attach2)"&gt;(text2)&lt;/a&gt;
+        &lt;a href="(attach1)"&gt;(attachcaption1)&lt;/a&gt;
+        &lt;a href="(attach2)"&gt;(attachcaption2)&lt;/a&gt;
     &lt;/div&gt;
   &lt;/article&gt;
 <code>(/relatedcontent)</code></pre>
@@ -10816,17 +11145,10 @@
                         <td><code>(discount)</code></td>
                       </tr>
                       <tr>
-                        <td>توضیح کوتاه</td>
-                        <td><code>(description)</code></td>
-                        <td>کد کالا</td>
-                        <td><code>(code)</code></td>
-                      </tr>
-
-                      <tr>
-                        <td>صفحه بندی</td>
-                        <td><code>(pager)</code></td>
                         <td>کد محصول</td>
                         <td><code>(productid)</code></td>
+                        <td>کد کالا</td>
+                        <td><code>(code)</code></td>
                       </tr>
 
                       <tr>
@@ -10903,7 +11225,6 @@
         &lt;h3&gt;
             &lt;a href="(link)"&gt;(title)&lt;/a&gt;
         &lt;/h3&gt;
-        &lt;p&gt;(description)&lt;/p&gt;
         &lt;div &gt;
             &lt;del&gt;(firstprice)&lt;/del&gt;
             &lt;strong&gt;(price)&lt;/strong&gt;
@@ -10915,8 +11236,7 @@
         &lt;img src="(limage)" alt="(title)"&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-<code>(/favorite)</code>
-  (pager)</pre>
+<code>(/favorite)</code></pre>
               </div>
             </div>
           </div>
@@ -11016,24 +11336,17 @@
                         <td><code>(discount)</code></td>
                       </tr>
                       <tr>
-                        <td>توضیح کوتاه</td>
-                        <td><code>(description)</code></td>
+                        <td>شرح کامل</td>
+                        <td><code>(editor)</code></td>
                         <td>کد کالا</td>
                         <td><code>(code)</code></td>
                       </tr>
 
                       <tr>
-                        <td>صفحه بندی</td>
-                        <td><code>(pager)</code></td>
-                        <td>کد محصول</td>
-                        <td><code>(productid)</code></td>
-                      </tr>
-
-                      <tr>
                         <td>وضعیت داشتن تخفیف</td>
                         <td><code>(hasdiscount)</code></td>
-                        <td>تعداد</td>
-                        <td><code>(number)</code></td>
+                        <td>وضعیت قیمت اولیه</td>
+                        <td><code>(hasfirstprice)</code></td>
                       </tr>
                     </tbody>
                   </table>
@@ -11101,7 +11414,6 @@
     &lt;h2&gt;
       &lt;a href="(link)"&gt;(title)&lt;/a&gt;
     &lt;/h2&gt;
-    &lt;p&gt;(description)&lt;/p&gt;
     &lt;div&gt;
         &lt;del&gt;(firstprice)&lt;/del&gt;
         &lt;strong&gt;(price)&lt;/strong&gt;
@@ -11109,12 +11421,9 @@
     &lt;/div&gt;
     &lt;ul&gt;
         &lt;li&gt;کد کالا: (code)&lt;/li&gt;
-        &lt;li&gt;کد محصول: (productid)&lt;/li&gt;
-        &lt;li&gt;تعداد: (number)&lt;/li&gt;
     &lt;/ul&gt;
   &lt;/article&gt;
-<code>(/compare)</code>
-(pager)</pre>
+<code>(/compare)</code></pre>
               </div>
             </div>
           </div>
@@ -11924,7 +12233,7 @@
                 <pre
                   class="overflow-x-auto bg-slate-100 p-5 text-sm leading-7 text-slate-700"
                 >
-<code>(prperty)</code>
+<code>(property)</code>
   &lt;li&gt;
     &lt;div&gt;
       &lt;h2&gt;(name)&lt;/h2&gt;
@@ -11970,7 +12279,7 @@
           <div class="sm:px-3 space-y-5">
             <div>
               <pre>
-(relatedproduct count="" type="" order="")(/relatedproduct)</pre
+(relatedproduct count="")(/relatedproduct)</pre
               >
             </div>
             <p class="text-sm">
@@ -11979,8 +12288,8 @@
             </p>
 
             <p class="text-sm">
-              <strong>رفتار:</strong> موتور رندر بر اساس گروه‌بندی یا کلمات
-              کلیدی محصول جاری، تعدادی محصول دیگر را انتخاب و نمایش می‌دهد.
+              <strong>رفتار:</strong> محصولات دیگر همان گروه محصول جاری نمایش داده
+              می‌شوند. پارامتر <code>count</code> حداکثر تعداد را مشخص می‌کند و مقدار پیش‌فرض آن ۱ است.
             </p>
             <div class="space-y-5 pt-5 border-t">
               <div class="flex items-center gap-3">
@@ -12043,11 +12352,6 @@
                       </tr>
 
                       <tr>
-                        <td>وضعیت نمایش تصویر</td>
-                        <td>
-                          <code>(isimage1)</code> تا
-                          <code>(isimage4)</code>
-                        </td>
                         <td>تاریخ فارسی</td>
                         <td><code>(pdate)</code></td>
                       </tr>
@@ -12144,7 +12448,7 @@
                 <pre
                   class="overflow-x-auto bg-slate-100 p-5 text-sm leading-7 text-slate-700"
                 >
-<code>(relatedproduct count="12" type="" order="")</code>
+<code>(relatedproduct count="12")</code>
   &lt;div&gt;
     &lt;span&gt;شناسه: (id)&lt;/span&gt;
     &lt;span&gt;گروه: (group)&lt;/span&gt;
@@ -12153,10 +12457,6 @@
       &lt;img src="(simage)" alt="(title)"&gt;
     &lt;/a&gt;
     &lt;img src="(limage)" alt="(title)"&gt;
-    (isimage1)
-    (isimage2)
-    (isimage3)
-    (isimage4)
     &lt;h2&gt;
       &lt;a href="(link)"&gt;(title)&lt;/a&gt;
     &lt;/h2&gt;
@@ -12165,7 +12465,7 @@
       (editor)
     &lt;/div&gt;
     &lt;div&gt;   
-    &lt;del&gt;(firstprice)&lt;(hasfirstprice)/del&gt;
+    &lt;del (isfirstprice)&gt;(firstprice)&lt;/del&gt;
     &lt;strong&gt;(price)&lt;/strong&gt;
     &lt;span&gt;(discount)%&lt;/span&gt; 
     &lt;/div&gt;
@@ -12563,12 +12863,31 @@
           </div>
         </section>
         <!-- end-productmodels -->
+        <!-- Social profile reference: App_Code/SocialNetwork/SocialProfileCommandRenderer.cs -->
+        <section id="social" data-search="شبکه اجتماعی,social,socialicon,instagram,facebook" class="card space-y-5">
+          <div class="flex page-header flex-wrap gap-3 items-center justify-between bg-slate-100 px-2 py-3 sm:px-5 sm:py-3">
+            <span class="badge badge_success">دستور تکی</span>
+            <h2 class="text-sm sm:text-lg font-semibold text-slate-900">پروفایل شبکه‌های اجتماعی</h2>
+          </div>
+          <div class="sm:px-3 space-y-5">
+            <p class="text-sm text-slate-600 leading-7">از StableKey پروفایل فعال سایت استفاده کنید؛ در مثال، <code>instagram-main</code> را با کلید واقعی پنل جایگزین کنید.</p>
+            <div class="space-y-4">
+              <h3 class="font-semibold">نشانی پروفایل و آیکن</h3>
+              <pre class="overflow-x-auto">&lt;a href="(social_instagram-main)"&gt;&lt;img src="(socialicon_instagram-main)" alt="اینستاگرام"&gt;&lt;/a&gt;</pre>
+              <p class="text-sm text-slate-600 leading-7"><code>(social_کلید)</code> نشانی عمومی و <code>(socialicon_کلید)</code> نشانی آیکن همان پروفایل را می‌دهد. کلید با حرف انگلیسی شروع می‌شود و حروف، عدد، خط تیره و زیرخط می‌پذیرد. آیکن تصویر سفارشی معتبر یا SVG پیش‌فرض ارائه‌دهنده است.</p>
+              <p class="text-sm text-slate-600 leading-7">کلید ناموجود یا تکراری مقدار خالی می‌دهد؛ اگر داخل پیوند باشد، کل پیوند حذف می‌شود.</p>
+            </div>
+          </div>
+        </section>
+
 
         <!--پایان فروشگاه-->
 
         <div class="text-center p-5 text-gray-600">
-          <p>مستندات فنی Harmonica Transpiler V1 - بر اساس تحلیل سورس کد</p>
+          <p>مستندات فنی Harmonica Transpiler - بر اساس تحلیل سورس کد</p>
         </div>
+        </div>
+
       </div>
     </main>
 
