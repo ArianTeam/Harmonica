@@ -122,6 +122,9 @@
                     <a href="#selectbox">فهرست انتخاب DataBox</a>
                   </li>
                   <li>
+                    <a href="#table">جدول و داده‌های DataBox</a>
+                  </li>
+                  <li>
                     <a href="#signin">ورود کاربران</a>
                   </li>
                   <li><a href="#social">شبکه‌های اجتماعی</a></li>
@@ -611,10 +614,40 @@
   &lt;div class="(trend)"&gt;(title): (price) — (trendpercent)%&lt;/div&gt;
 &lt;/@exchange&gt;</pre>
           </section>
-          <section id="v2-table" data-search="جدول sheet table" class="card space-y-4">
-            <h2 class="font-semibold">جدول <span dir="ltr">(table)</span></h2>
-            <p class="text-sm">با شناسهٔ شیت، جدول HTML آماده تولید می‌شود. در صورت نیاز شناسهٔ محتوای مرتبط را با <code>cid</code> تعیین کنید.</p>
-            <pre>&lt;@table id="123"&gt;&lt;/@table&gt;</pre>
+          <section id="v2-table" data-search="جدول شیت دیتاباکس table sheet databox وابسته" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5">
+              <span class="badge badge_information">دستور V2</span>
+              <h2 class="text-sm sm:text-lg font-semibold">جدول و داده‌های DataBox <span dir="ltr">(table)</span></h2>
+            </div>
+            <div class="sm:px-3 space-y-5">
+              <p class="text-sm">دستور <code>table</code> با <code>name</code> و <code>source</code> رکوردهای یک DataBox فعال را با قالب دلخواه نمایش می‌دهد. نام DataBox و عنوان فیلدها را مطابق پنل وارد کنید. برای هر رکورد یک عنصر با کلاس <code>harmony-table-item</code> ساخته می‌شود.</p>
+              <div class="help_box_table"><div class="help_table_wrapper"><table class="help_table">
+                <thead><tr><th>پارامتر</th><th>کاربرد</th></tr></thead>
+                <tbody>
+                  <tr><td><code>name</code></td><td>الزامی؛ نام کد DataBox فعال.</td></tr>
+                  <tr><td><code>source</code></td><td>الزامی؛ شناسهٔ یکتای عنصر خروجی. با حرف انگلیسی شروع شود و فقط حرف انگلیسی، عدد، خط تیره و زیرخط داشته باشد.</td></tr>
+                  <tr><td><code>value</code></td><td>اختیاری؛ عنوان فیلدی که در ویژگی <code>data-value</code> هر ردیف قرار می‌گیرد. پیش‌فرض <code>Id</code> است.</td></tr>
+                  <tr><td><code>class</code></td><td>اختیاری؛ کلاس‌های CSS اضافه برای عنصر اصلی.</td></tr>
+                  <tr><td><code>depends-on</code>، <code>parent-field</code></td><td>اختیاری؛ شناسهٔ HTML فهرست انتخاب والد و عنوان فیلد DataBox که مقدار انتخاب والد در آن ذخیره شده است.</td></tr>
+                </tbody>
+              </table></div></div>
+              <h3 class="font-semibold">نمایش رکوردها</h3>
+              <p class="text-sm">در قالب ردیف، <code>(Id)</code> شناسهٔ رکورد است و نام فیلدهای دیگر باید با عنوان آن‌ها در DataBox مطابقت داشته باشد. حداکثر ۵۰۰ رکورد خوانده می‌شود.</p>
+              <pre>&lt;@table name="cities" source="citiesTable" value="Id"&gt;
+  &lt;template&gt;
+    &lt;article&gt;&lt;strong&gt;(Name)&lt;/strong&gt; — شناسه: (Id)&lt;/article&gt;
+  &lt;/template&gt;
+&lt;/@table&gt;</pre>
+              <h3 class="font-semibold">جدول وابسته به فهرست انتخاب</h3>
+              <p class="text-sm">در این مثال مقدار فیلد <code>ProvinceId</code> در DataBox شهرها باید با شناسهٔ رکورد استان برابر باشد. با انتخاب استان، ردیف‌های مرتبط به‌صورت خودکار بارگذاری می‌شوند؛ برای این کار JavaScript و مسیر <code>DataBoxOptions.ashx</code> باید در دسترس باشند. هنگام استفاده از وابستگی، نام فیلدهای قالب را با همان حروف بزرگ و کوچک پنل بنویسید.</p>
+              <pre>&lt;@selectbox name="provinces" value="Id" text="Name" source="province" placeholder="انتخاب استان" /&gt;
+&lt;@table name="cities" source="citiesTable" depends-on="province" parent-field="ProvinceId"&gt;
+  &lt;template&gt;&lt;div&gt;(Name)&lt;/div&gt;&lt;/template&gt;
+&lt;/@table&gt;</pre>
+              <h3 class="font-semibold">نمایش شیت</h3>
+              <p class="text-sm">برای نمایش شیت از <code>id</code> عددی آن استفاده کنید. <code>cid</code> اختیاری است و مقادیر وابسته به محتوای مشخص‌شده را بارگذاری می‌کند. در این حالت بدنهٔ دستور به‌عنوان قالب ردیف استفاده نمی‌شود.</p>
+              <pre>&lt;@table id="123" cid="456"&gt;&lt;/@table&gt;</pre>
+            </div>
           </section>
           <section id="v2-request" data-search="پارامتر query form درخواست" class="card space-y-4">
             <h2 class="font-semibold">مقادیر درخواست</h2>
@@ -699,6 +732,39 @@
             <pre>(selectbox name="provinces" value="Id" text="Name" source="province" placeholder="انتخاب استان")
 (selectbox name="cities" value="Id" text="Name" source="city" depends-on="province" parent-field="ProvinceId" placeholder="انتخاب شهر")</pre>
             <p class="text-sm">اسکریپت وابستگی همراه خروجی فهرست فرزند تولید می‌شود و برای بارگذاری گزینه‌ها به JavaScript و مسیر <code>DataBoxOptions.ashx</code> نیاز است؛ نیازی به نوشتن JavaScript جداگانه نیست. حداکثر ۵۰۰ گزینه خوانده می‌شود.</p>
+          </div>
+        </section>
+        <section id="table" data-search="جدول شیت دیتاباکس table sheet databox وابسته" class="card space-y-5">
+          <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5">
+            <span class="badge badge_information">دستور</span>
+            <h2 class="text-sm sm:text-lg font-semibold">جدول و داده‌های DataBox <span dir="ltr">(table)</span></h2>
+          </div>
+          <div class="sm:px-3 space-y-5">
+            <p class="text-sm">دستور <code>table</code> با <code>name</code> و <code>source</code> رکوردهای یک DataBox فعال را با قالب دلخواه نمایش می‌دهد. نام DataBox و عنوان فیلدها را مطابق پنل وارد کنید. برای هر رکورد یک عنصر با کلاس <code>harmony-table-item</code> ساخته می‌شود.</p>
+            <div class="help_box_table"><div class="help_table_wrapper"><table class="help_table">
+              <thead><tr><th>پارامتر</th><th>کاربرد</th></tr></thead>
+              <tbody>
+                <tr><td><code>name</code></td><td>الزامی؛ نام کد DataBox فعال.</td></tr>
+                <tr><td><code>source</code></td><td>الزامی؛ شناسهٔ یکتای عنصر خروجی. با حرف انگلیسی شروع شود و فقط حرف انگلیسی، عدد، خط تیره و زیرخط داشته باشد.</td></tr>
+                <tr><td><code>value</code></td><td>اختیاری؛ عنوان فیلدی که در ویژگی <code>data-value</code> هر ردیف قرار می‌گیرد. پیش‌فرض <code>Id</code> است.</td></tr>
+                <tr><td><code>class</code></td><td>اختیاری؛ کلاس‌های CSS اضافه برای عنصر اصلی.</td></tr>
+                <tr><td><code>depends-on</code>، <code>parent-field</code></td><td>اختیاری؛ شناسهٔ HTML فهرست انتخاب والد و عنوان فیلد DataBox که مقدار انتخاب والد در آن ذخیره شده است.</td></tr>
+              </tbody>
+            </table></div></div>
+            <h3 class="font-semibold">نمایش رکوردها</h3>
+            <p class="text-sm">در قالب ردیف، <code>(Id)</code> شناسهٔ رکورد است و نام فیلدهای دیگر باید با عنوان آن‌ها در DataBox مطابقت داشته باشد. حداکثر ۵۰۰ رکورد خوانده می‌شود.</p>
+            <pre>(table name="cities" source="citiesTable" value="Id")
+  &lt;article&gt;&lt;strong&gt;(Name)&lt;/strong&gt; — شناسه: (Id)&lt;/article&gt;
+(/table)</pre>
+            <h3 class="font-semibold">جدول وابسته به فهرست انتخاب</h3>
+            <p class="text-sm">در این مثال مقدار فیلد <code>ProvinceId</code> در DataBox شهرها باید با شناسهٔ رکورد استان برابر باشد. با انتخاب استان، ردیف‌های مرتبط به‌صورت خودکار بارگذاری می‌شوند؛ برای این کار JavaScript و مسیر <code>DataBoxOptions.ashx</code> باید در دسترس باشند. هنگام استفاده از وابستگی، نام فیلدهای قالب را با همان حروف بزرگ و کوچک پنل بنویسید.</p>
+            <pre>(selectbox name="provinces" value="Id" text="Name" source="province" placeholder="انتخاب استان")
+(table name="cities" source="citiesTable" depends-on="province" parent-field="ProvinceId")
+  &lt;div&gt;(Name)&lt;/div&gt;
+(/table)</pre>
+            <h3 class="font-semibold">نمایش شیت</h3>
+            <p class="text-sm">برای نمایش شیت از <code>id</code> عددی آن استفاده کنید. <code>cid</code> اختیاری است و مقادیر وابسته به محتوای مشخص‌شده را بارگذاری می‌کند. در این حالت بدنهٔ دستور به‌عنوان قالب ردیف استفاده نمی‌شود.</p>
+            <pre>(table id="123" cid="456")(/table)</pre>
           </div>
         </section>
         <!-- شروع عمومی -->

@@ -14,5 +14,7 @@
     "@tailwindcss/cli": "^4.3.2",
     "tailwindcss": "^4.3.2"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "eslint": "^10.16.0"
+  }
 }
