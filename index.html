@@ -119,6 +119,9 @@
                     <a href="#datagroup">datagroup</a>
                   </li>
                   <li>
+                    <a href="#selectbox">فهرست انتخاب DataBox</a>
+                  </li>
+                  <li>
                     <a href="#signin">ورود کاربران</a>
                   </li>
                   <li><a href="#social">شبکه‌های اجتماعی</a></li>
@@ -623,6 +626,34 @@
             <p class="text-sm">کلید پایدار پروفایل فعال را به جای <code>instagram-main</code> قرار دهید. <code>social_</code> نشانی پروفایل و <code>socialicon_</code> نشانی تصویر آن را برمی‌گرداند.</p>
             <pre>&lt;a href="(social_instagram-main)"&gt;&lt;img src="(socialicon_instagram-main)" alt="اینستاگرام"&gt;&lt;/a&gt;</pre>
           </section>
+          <section id="v2-selectbox" data-search="selectbox دیتاباکس فهرست انتخاب وابسته" class="card space-y-5">
+            <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5">
+              <span class="badge badge_information">دستور V2</span>
+              <h2 class="text-sm sm:text-lg font-semibold">فهرست انتخاب DataBox <span dir="ltr">(selectbox)</span></h2>
+            </div>
+            <div class="sm:px-3 space-y-5">
+              <p class="text-sm">از رکوردهای یک DataBox فعال، یک عنصر HTML از نوع <code>select</code> ساخته می‌شود. نام DataBox و عنوان فیلدها را دقیقاً مطابق تنظیمات پنل وارد کنید.</p>
+              <div class="help_box_table"><div class="help_table_wrapper"><table class="help_table">
+                <thead><tr><th>پارامتر</th><th>کاربرد</th></tr></thead>
+                <tbody>
+                  <tr><td><code>name</code></td><td>الزامی؛ نام کد DataBox فعال.</td></tr>
+                  <tr><td><code>value</code></td><td>الزامی؛ عنوان فیلد مقدار گزینه یا <code>Id</code> برای شناسهٔ رکورد.</td></tr>
+                  <tr><td><code>text</code></td><td>الزامی؛ عنوان فیلد متن گزینه.</td></tr>
+                  <tr><td><code>source</code></td><td>الزامی؛ شناسه و نام HTML فهرست، شروع‌شده با حرف انگلیسی و شامل حروف، عدد، خط تیره یا زیرخط.</td></tr>
+                  <tr><td><code>placeholder</code>، <code>selected</code></td><td>به‌ترتیب متن گزینهٔ خالی و مقدار انتخاب اولیه؛ متن پیش‌فرض <code>Select...</code> است.</td></tr>
+                  <tr><td><code>class</code>، <code>required</code></td><td>کلاس CSS و اجباری‌بودن انتخاب؛ برای اجباری‌کردن از <code>required="true"</code> استفاده کنید.</td></tr>
+                  <tr><td><code>depends-on</code>، <code>parent-field</code></td><td>شناسهٔ HTML فهرست والد و عنوان فیلد DataBox فرزند که مقدار والد در آن ذخیره شده است.</td></tr>
+                </tbody>
+              </table></div></div>
+              <h3 class="font-semibold">نمونهٔ مستقل</h3>
+              <pre>&lt;@selectbox name="provinces" value="Id" text="Name" source="province" placeholder="انتخاب استان" required="true" /&gt;</pre>
+              <h3 class="font-semibold">دو فهرست وابسته</h3>
+              <p class="text-sm">فرض کنید DataBox با نام <code>cities</code> فیلد <code>ProvinceId</code> دارد و مقدار آن با شناسهٔ رکورد استان برابر است. فهرست شهر تا انتخاب استان غیرفعال می‌ماند و پس از تغییر استان، گزینه‌های آن به‌صورت خودکار بارگذاری می‌شوند.</p>
+              <pre>&lt;@selectbox name="provinces" value="Id" text="Name" source="province" placeholder="انتخاب استان" /&gt;
+&lt;@selectbox name="cities" value="Id" text="Name" source="city" depends-on="province" parent-field="ProvinceId" placeholder="انتخاب شهر" /&gt;</pre>
+              <p class="text-sm">اسکریپت وابستگی همراه خروجی فهرست فرزند تولید می‌شود و برای بارگذاری گزینه‌ها به JavaScript و مسیر <code>DataBoxOptions.ashx</code> نیاز است؛ نیازی به نوشتن JavaScript جداگانه نیست. حداکثر ۵۰۰ گزینه خوانده می‌شود.</p>
+            </div>
+          </section>
           <section id="v2-chart" data-search="نمودار قیمت chart محصول" class="card space-y-4">
             <h2 class="font-semibold">نمودار قیمت محصول <span dir="ltr">(chart)</span></h2>
             <p class="text-sm">این دستور اسکریپت نمودار قیمت محصول را تولید می‌کند. <code>id</code> باید با شناسهٔ یک عنصر موجود در صفحه یکسان باشد. <code>group</code> شناسهٔ عددی محصول است؛ در صورت حذف آن، شناسهٔ زمینهٔ جاری به کار می‌رود. حداکثر ۳۰ رکورد تاریخچه خوانده می‌شود و در صورت نبود دادهٔ معتبر خروجی تولید نمی‌شود.</p>
@@ -642,6 +673,34 @@
         </div>
         </div>
         <div id="compiler-doc-v1" data-doc-version="v1" class="compiler-shared-docs">
+        <section id="selectbox" data-search="selectbox دیتاباکس فهرست انتخاب وابسته" class="card space-y-5">
+          <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5">
+            <span class="badge badge_information">دستور</span>
+            <h2 class="text-sm sm:text-lg font-semibold">فهرست انتخاب DataBox <span dir="ltr">(selectbox)</span></h2>
+          </div>
+          <div class="sm:px-3 space-y-5">
+            <p class="text-sm">از رکوردهای یک DataBox فعال، یک عنصر HTML از نوع <code>select</code> ساخته می‌شود. نام DataBox و عنوان فیلدها را دقیقاً مطابق تنظیمات پنل وارد کنید.</p>
+            <div class="help_box_table"><div class="help_table_wrapper"><table class="help_table">
+              <thead><tr><th>پارامتر</th><th>کاربرد</th></tr></thead>
+              <tbody>
+                <tr><td><code>name</code></td><td>الزامی؛ نام کد DataBox فعال.</td></tr>
+                <tr><td><code>value</code></td><td>الزامی؛ عنوان فیلد مقدار گزینه یا <code>Id</code> برای شناسهٔ رکورد.</td></tr>
+                <tr><td><code>text</code></td><td>الزامی؛ عنوان فیلد متن گزینه.</td></tr>
+                <tr><td><code>source</code></td><td>الزامی؛ شناسه و نام HTML فهرست، شروع‌شده با حرف انگلیسی و شامل حروف، عدد، خط تیره یا زیرخط.</td></tr>
+                <tr><td><code>placeholder</code>، <code>selected</code></td><td>به‌ترتیب متن گزینهٔ خالی و مقدار انتخاب اولیه؛ متن پیش‌فرض <code>Select...</code> است.</td></tr>
+                <tr><td><code>class</code>، <code>required</code></td><td>کلاس CSS و اجباری‌بودن انتخاب؛ برای اجباری‌کردن از <code>required="true"</code> استفاده کنید.</td></tr>
+                <tr><td><code>depends-on</code>، <code>parent-field</code></td><td>شناسهٔ HTML فهرست والد و عنوان فیلد DataBox فرزند که مقدار والد در آن ذخیره شده است.</td></tr>
+              </tbody>
+            </table></div></div>
+            <h3 class="font-semibold">نمونهٔ مستقل</h3>
+            <pre>(selectbox name="provinces" value="Id" text="Name" source="province" placeholder="انتخاب استان" required="true")</pre>
+            <h3 class="font-semibold">دو فهرست وابسته</h3>
+            <p class="text-sm">فرض کنید DataBox با نام <code>cities</code> فیلد <code>ProvinceId</code> دارد و مقدار آن با شناسهٔ رکورد استان برابر است. فهرست شهر تا انتخاب استان غیرفعال می‌ماند و پس از تغییر استان، گزینه‌های آن به‌صورت خودکار بارگذاری می‌شوند.</p>
+            <pre>(selectbox name="provinces" value="Id" text="Name" source="province" placeholder="انتخاب استان")
+(selectbox name="cities" value="Id" text="Name" source="city" depends-on="province" parent-field="ProvinceId" placeholder="انتخاب شهر")</pre>
+            <p class="text-sm">اسکریپت وابستگی همراه خروجی فهرست فرزند تولید می‌شود و برای بارگذاری گزینه‌ها به JavaScript و مسیر <code>DataBoxOptions.ashx</code> نیاز است؛ نیازی به نوشتن JavaScript جداگانه نیست. حداکثر ۵۰۰ گزینه خوانده می‌شود.</p>
+          </div>
+        </section>
         <!-- شروع عمومی -->
 
         <!-- مقدمه -->
