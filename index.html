@@ -623,9 +623,21 @@
             <p class="text-sm">کلید پایدار پروفایل فعال را به جای <code>instagram-main</code> قرار دهید. <code>social_</code> نشانی پروفایل و <code>socialicon_</code> نشانی تصویر آن را برمی‌گرداند.</p>
             <pre>&lt;a href="(social_instagram-main)"&gt;&lt;img src="(socialicon_instagram-main)" alt="اینستاگرام"&gt;&lt;/a&gt;</pre>
           </section>
+          <section id="v2-chart" data-search="نمودار قیمت chart محصول" class="card space-y-4">
+            <h2 class="font-semibold">نمودار قیمت محصول <span dir="ltr">(chart)</span></h2>
+            <p class="text-sm">این دستور اسکریپت نمودار قیمت محصول را تولید می‌کند. <code>id</code> باید با شناسهٔ یک عنصر موجود در صفحه یکسان باشد. <code>group</code> شناسهٔ عددی محصول است؛ در صورت حذف آن، شناسهٔ زمینهٔ جاری به کار می‌رود. حداکثر ۳۰ رکورد تاریخچه خوانده می‌شود و در صورت نبود دادهٔ معتبر خروجی تولید نمی‌شود.</p>
+            <p class="text-sm">رنگ خط و نقاط را با <code>color</code> و رنگ داخل نقاط را با <code>fillColor</code> مشخص کنید. رنگ باید نام انگلیسی یا مقدار هگز باشد؛ رنگ نامعتبر با مقدار پیش‌فرض جایگزین می‌شود. <code>option</code> یک شیء JSON برای تنظیمات نمودار می‌پذیرد و مقدار نامعتبر به <code>{}</code> تبدیل می‌شود.</p>
+            <pre>&lt;div id="priceChart" style="width:100%; height:300px"&gt;&lt;/div&gt;
+&lt;@chart id="priceChart" group="123" color="#2563eb" fillColor="#bfdbfe" option='{}'&gt;&lt;/@chart&gt;</pre>
+            <p class="text-sm">صفحه باید وابستگی‌های نمودار شامل jQuery، افزونهٔ Flot، تابع <code>gd</code> و افزونهٔ <code>UseTooltip</code> را بارگذاری کند. چون شناسه در کد JavaScript هم استفاده می‌شود، از نام ساده مانند <code>priceChart</code> بدون خط تیره استفاده کنید.</p>
+          </section>
           <section id="v2-countdown" data-search="شمارش معکوس countdown تخفیف" class="card space-y-4">
-            <h2 class="font-semibold">وضعیت شمارش معکوس <span dir="ltr">(countdown)</span></h2>
-            <p class="text-sm">در کد فعلی، شمارش معکوس پس از پارسر اجرا می‌شود؛ اما خود پارسر این دستور را به یک مجموعه بدون مسیر داده اختصاصی می‌فرستد. در نتیجه استفادهٔ مستقیم از آن در قالب فعلاً قابل اتکا نیست و تا اصلاح مسیر اجرا نباید به خروجی آن تکیه کرد.</p>
+            <h2 class="font-semibold">شمارش معکوس تخفیف <span dir="ltr">(countdown)</span></h2>
+            <p class="text-sm">این دستور زمان باقی‌ماندهٔ تخفیف فعال را نمایش می‌دهد. با <code>id</code> شناسهٔ محصول را مشخص کنید؛ اگر این پارامتر حذف شود، موتور محصول دارای تخفیف فعال را انتخاب می‌کند. در صورت نبود تخفیف فعال یا زمان پایان معتبر، خروجی خالی است.</p>
+            <p class="text-sm">فیلدهای <code>(day)</code>، <code>(hour)</code>، <code>(minute)</code> و <code>(second)</code> در بدنه با مقادیر شمارش معکوس جایگزین می‌شوند. حالت‌های جمع و نام قدیمی <code>(secound)</code> نیز پذیرفته می‌شوند. اگر بدنه خالی باشد، قالب پیش‌فرض نمایش داده می‌شود. اسکریپت لازم همراه خروجی اضافه می‌شود.</p>
+            <pre>&lt;@countdown id="123"&gt;
+  &lt;div&gt;(day) روز، (hour) ساعت، (minute) دقیقه و (second) ثانیه&lt;/div&gt;
+&lt;/@countdown&gt;</pre>
           </section>
         </div>
         </div>
