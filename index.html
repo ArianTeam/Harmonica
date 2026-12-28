@@ -539,7 +539,7 @@
           <section id="v2-brandlist" data-search="brandlist brand berand برند فهرست برند محصولات برنددار" class="card space-y-4">
   <h2 class="font-semibold">فهرست و فیلتر برند <span dir="ltr">(brandlist)</span></h2>
   <p class="text-sm">دستور <code>brandlist</code> برندهای فعال سایت را تکرار می‌کند. با <code>group</code> می‌توانید برندهای عمومی یا برندهای قابل استفاده برای یک گروه محصول را بگیرید. در خود <code>brandlist</code>، پارامتر <code>brand</code> یا نام جایگزین آن <code>berand</code> فهرست برندها را به شناسه یا نام دستوری برند محدود می‌کند. مقدار می‌تواند یک مورد یا چند مورد جداشده با ویرگول باشد. نام دستوری را در مدیریت برندها ثبت کنید.</p>
-  <p class="text-sm">در دستورهای محصولی V2 یعنی <code>product</code>، <code>productlist</code>، <code>productpage</code> و <code>relatedproduct</code> نیز <code>brand</code>/<code>berand</code> محصولات را بر اساس برند فیلتر می‌کند. در V1 این فیلتر برای <code>shop</code> و <code>archiveshop</code> پشتیبانی می‌شود. هر دو املای پارامتر کار می‌کنند؛ برای قالب‌های جدید <code>brand</code> خواناتر است.</p>
+  <p class="text-sm">در V2، دستورهای محصولی <code>product</code>، <code>products</code>، <code>productlist</code> (و نام‌های سازگار <code>shop</code>/<code>archiveshop</code>) و <code>productpage</code> هر دو پارامتر <code>group</code> و <code>brand</code>/<code>berand</code> را می‌پذیرند؛ بنابراین می‌توانید هم‌زمان گروه و یک یا چند برند را فیلتر کنید. <code>relatedproduct</code> نیز فیلتر برند دارد و گروه آن از محصول جاری گرفته می‌شود. دستورهای <code>compare</code> و <code>favorite</code> هم فیلتر برند را می‌پذیرند. در V1 این فیلترها در <code>shop</code> و <code>archiveshop</code> قابل استفاده‌اند.</p>
   <p class="text-sm">فیلدها: <code>(id)</code>، <code>(name)</code> و <code>(title)</code> نام برند را می‌دهند؛ <code>(commandname)</code>، <code>(description)</code>/<code>(branddescription)</code>، <code>(image)</code>/<code>(brandimage)</code>، <code>(ispublic)</code>، <code>(hasimage)</code> و <code>(isimage)</code> برای اطلاعات و وضعیت برند هستند. <code>(row)</code> شماره ردیف است. لینک برند فعلاً <code>#</code> است.</p>
   <pre>&lt;@brandlist count="12" group="products" berand="summer,home-audio"&gt;
   &lt;template&gt;
@@ -551,7 +551,7 @@
   &lt;/template&gt;
 &lt;/@brandlist&gt;
 
-&lt;@productlist count="12" berand="summer,home-audio"&gt;
+&lt;@productlist count="12" group="products" berand="summer,home-audio"&gt;
   &lt;template&gt;&lt;a href="(link)"&gt;(title)&lt;/a&gt;&lt;/template&gt;
 &lt;/@productlist&gt;</pre>
   <p class="text-sm">در V2 تعداد پیش‌فرض <code>25</code> و سقف آن <code>500</code> است؛ در V1 دستور <code>brandlist</code> به‌طور پیش‌فرض <code>12</code> مورد و حداکثر <code>100</code> مورد می‌گیرد. اگر گروه یا برند با شناسه عددی مشخص نشده، نام دستوری ثبت‌شده قابل استفاده است.</p>
@@ -6937,10 +6937,13 @@
     &lt;p&gt;(branddescription)&lt;/p&gt;
   &lt;/article&gt;
 (/brandlist)</pre>
-    <p class="text-sm">برای فیلتر کردن محصولات با برند، پارامتر <code>brand</code> یا <code>berand</code> را در دستورهای <code>shop</code> و <code>archiveshop</code> قرار دهید. در دستور <code>product</code> تکی، فیلدهای برند مثل <code>(brand)</code>، <code>(brandid)</code>، <code>(brandcommandname)</code>، <code>(brandimage)</code> و <code>(branddescription)</code> قابل استفاده‌اند.</p>
+    <p class="text-sm">در V1، <code>group</code> و <code>brand</code>/<code>berand</code> را می‌توانید کنار هم در <code>shop</code> و <code>archiveshop</code> بگذارید؛ هر دو فیلتر هم‌زمان روی فهرست محصولات اعمال می‌شوند. در دستور تکی <code>product</code>، فیلدهای برند مثل <code>(brand)</code>، <code>(brandid)</code>، <code>(brandcommandname)</code>، <code>(brandimage)</code> و <code>(branddescription)</code> قابل استفاده‌اند.</p>
     <pre>(shop count="12" group="products" berand="summer")
   &lt;a href="(link)"&gt;(title) — (brand)&lt;/a&gt;
 (/shop)</pre>
+    <pre>(archiveshop count="12" group="products" berand="summer" order="top")
+  &lt;a href="(link)"&gt;(title) — (brand)&lt;/a&gt;
+(/archiveshop)</pre>
   </div>
 </section>
 
