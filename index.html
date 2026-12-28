@@ -232,6 +232,9 @@
                     <a href="#productmedia">رسانه محصول</a>
                   </li>
                   <li>
+                    <a href="#brandlist">فهرست برندها</a>
+                  </li>
+                  <li>
                     <a href="#productmodels">انواع محصول</a>
                   </li>
                 </ul>
@@ -533,7 +536,27 @@
         &lt;/template&gt;
     &lt;/@productlist&gt;</pre></div>
           </section>
-          <section id="v2-treemenu" data-search="منوی درختی treemenu" class="card space-y-4">
+          <section id="v2-brandlist" data-search="brandlist brand berand برند فهرست برند محصولات برنددار" class="card space-y-4">
+  <h2 class="font-semibold">فهرست و فیلتر برند <span dir="ltr">(brandlist)</span></h2>
+  <p class="text-sm">دستور <code>brandlist</code> برندهای فعال سایت را تکرار می‌کند. با <code>group</code> می‌توانید برندهای عمومی یا برندهای قابل استفاده برای یک گروه محصول را بگیرید. در خود <code>brandlist</code>، پارامتر <code>brand</code> یا نام جایگزین آن <code>berand</code> فهرست برندها را به شناسه یا نام دستوری برند محدود می‌کند. مقدار می‌تواند یک مورد یا چند مورد جداشده با ویرگول باشد. نام دستوری را در مدیریت برندها ثبت کنید.</p>
+  <p class="text-sm">در دستورهای محصولی V2 یعنی <code>product</code>، <code>productlist</code>، <code>productpage</code> و <code>relatedproduct</code> نیز <code>brand</code>/<code>berand</code> محصولات را بر اساس برند فیلتر می‌کند. در V1 این فیلتر برای <code>shop</code> و <code>archiveshop</code> پشتیبانی می‌شود. هر دو املای پارامتر کار می‌کنند؛ برای قالب‌های جدید <code>brand</code> خواناتر است.</p>
+  <p class="text-sm">فیلدها: <code>(id)</code>، <code>(name)</code> و <code>(title)</code> نام برند را می‌دهند؛ <code>(commandname)</code>، <code>(description)</code>/<code>(branddescription)</code>، <code>(image)</code>/<code>(brandimage)</code>، <code>(ispublic)</code>، <code>(hasimage)</code> و <code>(isimage)</code> برای اطلاعات و وضعیت برند هستند. <code>(row)</code> شماره ردیف است. لینک برند فعلاً <code>#</code> است.</p>
+  <pre>&lt;@brandlist count="12" group="products" berand="summer,home-audio"&gt;
+  &lt;template&gt;
+    &lt;article class="brand-card"&gt;
+      &lt;img src="(brandimage)" alt="(name)" (isimage)&gt;
+      &lt;h2&gt;(title)&lt;/h2&gt;
+      &lt;p&gt;(branddescription)&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/template&gt;
+&lt;/@brandlist&gt;
+
+&lt;@productlist count="12" berand="summer,home-audio"&gt;
+  &lt;template&gt;&lt;a href="(link)"&gt;(title)&lt;/a&gt;&lt;/template&gt;
+&lt;/@productlist&gt;</pre>
+  <p class="text-sm">در V2 تعداد پیش‌فرض <code>25</code> و سقف آن <code>500</code> است؛ در V1 دستور <code>brandlist</code> به‌طور پیش‌فرض <code>12</code> مورد و حداکثر <code>100</code> مورد می‌گیرد. اگر گروه یا برند با شناسه عددی مشخص نشده، نام دستوری ثبت‌شده قابل استفاده است.</p>
+</section>
+<section id="v2-treemenu" data-search="منوی درختی treemenu" class="card space-y-4">
             <h2 class="font-semibold">منوی درختی پیشرفته <span dir="ltr">(treemenu)</span></h2>
             <p class="text-sm">با <code>id</code> یا <code>name</code> گروه منو و با <code>depth</code> عمق را مشخص کنید؛ بدون شناسه یا نام، منوی اصلی انتخاب می‌شود. مقدار پیش‌فرض عمق ۱ است و حداکثر ۳۲ پذیرفته می‌شود. هم‌زمان از <code>id</code> و <code>name</code> استفاده نکنید. فیلدها شامل <code>(title)</code>، <code>(link)</code>، <code>(children)</code>، <code>(level)</code> و <code>(active)</code> هستند.</p>
             <pre>&lt;@treemenu depth="2"&gt;
@@ -6898,6 +6921,28 @@
           </div>
         </section>
         <!-- end-product -->
+
+<section id="brandlist" data-search="brandlist brand berand برند لیست برند" class="card space-y-5">
+  <div class="page-header flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-2 py-3 sm:px-5">
+    <span class="badge badge_information">دستور</span>
+    <h2 class="text-sm sm:text-lg font-semibold">فهرست برندها <span dir="ltr">(brandlist)</span></h2>
+  </div>
+  <div class="sm:px-3 space-y-4">
+    <p class="text-sm">برندهای فعال فروشگاه را برای ساخت فهرست، لوگو یا لینک برند نمایش می‌دهد. <code>count</code> تعداد را تعیین می‌کند (پیش‌فرض ۱۲، حداکثر ۱۰۰)، <code>group</code> اختیاری است و شناسه یا نام دستوری گروه محصول را می‌گیرد. <code>brand</code> یا املای جایگزین <code>berand</code> فهرست را با شناسه یا نام دستوری یک یا چند برند محدود می‌کند؛ چند مقدار را با ویرگول جدا کنید. <code>order="asc"</code> و <code>order="desc"</code> نام‌ها را مرتب می‌کنند.</p>
+    <p class="text-sm">فیلدها: <code>(id)</code>، <code>(name)</code>/<code>(title)</code>، <code>(commandname)</code>، <code>(description)</code>/<code>(branddescription)</code>، <code>(image)</code>/<code>(brandimage)</code>، <code>(ispublic)</code>، <code>(hasimage)</code>، <code>(isimage)</code>، <code>(row)</code> و <code>(count)</code>. مقدار <code>(link)</code> فعلاً <code>#</code> است.</p>
+    <pre>(brandlist count="12" group="products" berand="summer,home-audio" order="asc")
+  &lt;article class="brand-card"&gt;
+    &lt;img src="(brandimage)" alt="(name)" (isimage)&gt;
+    &lt;h2&gt;(title)&lt;/h2&gt;
+    &lt;p&gt;(branddescription)&lt;/p&gt;
+  &lt;/article&gt;
+(/brandlist)</pre>
+    <p class="text-sm">برای فیلتر کردن محصولات با برند، پارامتر <code>brand</code> یا <code>berand</code> را در دستورهای <code>shop</code> و <code>archiveshop</code> قرار دهید. در دستور <code>product</code> تکی، فیلدهای برند مثل <code>(brand)</code>، <code>(brandid)</code>، <code>(brandcommandname)</code>، <code>(brandimage)</code> و <code>(branddescription)</code> قابل استفاده‌اند.</p>
+    <pre>(shop count="12" group="products" berand="summer")
+  &lt;a href="(link)"&gt;(title) — (brand)&lt;/a&gt;
+(/shop)</pre>
+  </div>
+</section>
 
         <!-- start-archiveshop -->
         <section
